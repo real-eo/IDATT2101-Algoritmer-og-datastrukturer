@@ -171,7 +171,13 @@ Gløshaugen (2001238) $\rightarrow$ Otilienborg (1987066): **3 min 56 s**, 53 no
 
 Gløshaugen (2001238) $\rightarrow$ Odense (2763740): **12 t 46 min 41 s**, 3691 noder i ruta. Dijkstra prosesserte 5 053 533 noder på 1191 ms; ALT prosesserte 994 664 noder på 221 ms - 19,7 % av nodene og 5,4× raskere. Begge fant identisk rute.
 
-![Reiserute Gløshaugen-Odense](out/gloshaugen-odense.svg)
+![Reiserute Gløshaugen–Odense på OpenStreetMap](out/gloshaugen-odense.svg)
+
+Kartbildet bruker Web Mercator og henter OpenStreetMap-flisene i ønsket zoomnivå.
+Flisene caches i `out/.tiles/` og innbakes som base64 i SVG-fila. SVG-fila er dermed
+én selvstendig fil som viser et ekte kart, utan å være avhengig av nettverket når
+den åpnes. Den inneholder kildehenvisning til
+© OpenStreetMap-bidragsyterne og kartdataene er lisensiert under ODbL.
 
 Ruta går fra Trondheim over Dovre, ned gjennom Østlandet, over Svinesund, gjennom Göteborg og videre over Storebælt til Odense. At den følger E6/E45-korridoren så presist er en god indikasjon på at vektene og grafen er riktig lest.
 
@@ -186,7 +192,7 @@ Ruta går fra Trondheim over Dovre, ned gjennom Østlandet, over Svinesund, gjen
 | 3 | 355152 | 6:12 | Tesla Supercharger Odense |
 | 4 | 1319864 | 6:37 | Clever |
 
-![Ladestasjoner nær Odense](out/odense-ladestasjoner.svg)
+![Ladestasjoner nær Odense på OpenStreetMap](out/odense-ladestasjoner.svg)
 
 **Fire spisesteder nærmest Gløshaugen (2001238):**
 
@@ -197,7 +203,7 @@ Ruta går fra Trondheim over Dovre, ned gjennom Østlandet, over Svinesund, gjen
 | 3 | 6990844 | 0:52 | Kromaten kantine |
 | 4 | 1957896 | 0:54 | Cafe-sito Stripa |
 
-![Spisesteder nær Gløshaugen](out/gloshaugen-spisesteder.svg)
+![Spisesteder nær Gløshaugen på OpenStreetMap](out/gloshaugen-spisesteder.svg)
 
 Alle fire spisestedene ligger på eller rett ved Gløshaugen, med 33-54 sekunders kjøretid. Det stemmer med virkeligheten: Kjelhuset, Materialteknologi, Kromaten og Stripa er alle på eller rundt campus.
 
@@ -247,4 +253,4 @@ Kartdataene (`noder.txt`, `kanter.txt`, `interessepkt.txt`) legges i `data/norde
 | `src/places.h/.cpp` | Interessepunkter og kategorimasker |
 | `src/search.h/.cpp` | Dijkstra/ALT i én kodevei, interessepunktsøk |
 | `src/main.cpp` | Kommandolinje, sammenligningstabell, rutefil |
-| `src/plot.cpp` | SVG-tegner med equirectangular projeksjon |
+| `src/plot.cpp` | SVG-tegner med Web Mercator og innbakte OpenStreetMap-fliser |
