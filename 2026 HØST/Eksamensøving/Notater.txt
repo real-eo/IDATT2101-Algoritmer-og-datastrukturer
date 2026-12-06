@@ -1,0 +1,6 @@
+[ALGORITMER OG DATASTRUKTURER NOTATER]
+
+[X.Y] ABCABCABCABCABC 
+hva er big O notasjon                                   (Big O notasjon er den øvre grensen på veksten til en algoritme ved en økende input n. Algoritmen f(n) vokser på det meste IKKE MER enn g(n); f(n) ≤ c*g(n))
+hva er big Ω notasjon                                   (Big Ω notasjon er den nedre grensen på veksten til en algoritme ved en økende input n. Algoritmen f(n) vokser på det meste IKKE MINDRE enn g(n); f(n) ≥ c*g(n))
+hva er big Θ notasjon                                   (Big Θ notasjon er den eksakte veksten til en algoritme ved en økende input n. Algoritmen f(n) vokser like fort som g(n); c₁*g(n) ≤ f(n) ≤ c₂*g(n))
