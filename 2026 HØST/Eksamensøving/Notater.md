@@ -1,5 +1,5 @@
 # IDATT2101 - Algoritmer og datastrukturer
-## Sammenhengende eksamensnotater - fra grunnbegrep til avanserte algoritmer
+### Sammenhengende eksamensnotater - fra grunnbegrep til avanserte algoritmer
 
 **Mål:** A-nivå. Du skal kunne forklare hva en algoritme gjør, utføre den for hånd, begrunne hvorfor den virker, analysere ressursbruk og vite når den passer.
 
@@ -9,9 +9,9 @@
 
 ---
 
-# DEL 0 - SPRÅKET VI BRUKER OM ALGORITMER
+## DEL 0 - SPRÅKET VI BRUKER OM ALGORITMER
 
-## 0.1 Algoritme, input og operasjoner
+### 0.1 Algoritme, input og operasjoner
 
 **Algoritme:** En presis, endelig beskrivelse av trinn som løser en bestemt type problem. Den må ha et tydelig startpunkt, utføre bestemte operasjoner og avslutte når den er ferdig.
 
@@ -33,7 +33,7 @@
 
 **Rekursjonstre:** En tegning av rekursive kall som et tre. Roten er det opprinnelige kallet, og barna er kallene det lager. Hvert nivå viser hvor mye arbeid som gjøres på et bestemt rekursjonsnivå.
 
-## 0.2 Asymptotisk notasjon
+### 0.2 Asymptotisk notasjon
 
 Asymptotisk analyse beskriver hvordan ressursbruken vokser når input blir stor. Vi ser bort fra konstante faktorer og mindre ledd.
 
@@ -51,7 +51,7 @@ Skriv for eksempel **`Θ(n²)`**, ikke «Θ = n²».
 
 Logaritmens grunntall påvirker bare en konstant faktor: `log₂ n` og `log₁₀ n` har samme asymptotiske vekst.
 
-## 0.3 Beste, verste og gjennomsnittlige tilfelle
+### 0.3 Beste, verste og gjennomsnittlige tilfelle
 
 - **Beste tilfelle:** Den minst kostbare inputen blant input med størrelse `n`.
 - **Verste tilfelle:** Den mest kostbare inputen med størrelse `n`.
@@ -59,7 +59,7 @@ Logaritmens grunntall påvirker bare en konstant faktor: `log₂ n` og `log₁�
 
 Når en oppgave ikke sier noe annet, må du være tydelig på hvilket tilfelle du analyserer. Verste tilfelle er nyttig fordi det gir en garanti.
 
-## 0.4 Analyse av løkker
+### 0.4 Analyse av løkker
 
 Tell hvor mange ganger løkken kjører. Det er grensen og endringen av løkkevariabelen som bestemmer antallet runder.
 
@@ -86,7 +86,7 @@ Tell hvor mange ganger løkken kjører. Det er grensen og endringen av løkkevar
 
 **`break`:** Avslutter bare løkken den står i, ikke automatisk hele metoden.
 
-## 0.5 Rekursjon og rekurrens
+### 0.5 Rekursjon og rekurrens
 
 **Rekursjon:** En metode løser et problem ved å kalle seg selv på et mindre problem.
 
@@ -106,7 +106,7 @@ Eksempler:
 
 Vær nøye med hvor mange rekursive kall som faktisk utføres. `x = f(n−1); return x*x;` har ett rekursivt kall, ikke to.
 
-## 0.6 Mestermetoden
+### 0.6 Mestermetoden
 
 Mestermetoden brukes på rekurrenser av formen:
 
@@ -128,9 +128,9 @@ Sammenlign `n^k` med `n^(log_b a)`:
 
 ---
 
-# DEL 1 - SORTERING OG SØKING
+## DEL 1 - SORTERING OG SØKING
 
-## 1.1 Hva er sortering?
+### 1.1 Hva er sortering?
 
 **Sortering:** Å ordne elementer etter en nøkkel, for eksempel stigende tallverdi eller alfabetisk navn.
 
@@ -144,7 +144,7 @@ Sammenlign `n^k` med `n^(log_b a)`:
 
 **Minnelokalitet:** Hvor godt en algoritme bruker data som ligger nær hverandre i minnet. God lokalitet gjør at prosessorens hurtigminne (cache) oftere allerede inneholder dataene algoritmen trenger. «Cache-vennlig» betyr at algoritmen typisk har god minnelokalitet.
 
-## 1.2 Innsettingssortering
+### 1.2 Innsettingssortering
 
 **Idé:** Del tabellen mentalt i en sortert venstredel og en usortert høyredel. Ta neste element fra høyredelen og flytt det bakover til riktig plass i den sorterte delen.
 
@@ -158,7 +158,7 @@ Sett inn 4: `[2, 4, 5]`
 - In-place: ja.
 - Passer godt for små eller nesten sorterte tabeller.
 
-## 1.3 Utvalgssortering
+### 1.3 Utvalgssortering
 
 **Idé:** Finn minste element i den usorterte delen og bytt det med første element i den usorterte delen. Gjenta.
 
@@ -167,7 +167,7 @@ Sett inn 4: `[2, 4, 5]`
 - Vanlig implementasjon er in-place, men ikke stabil.
 - Fordel: få bytter. Ulempe: mange sammenligninger også når dataene allerede er sortert.
 
-## 1.4 Quicksort
+### 1.4 Quicksort
 
 **Del og hersk:** En strategi der problemet deles i mindre delproblemer, disse løses, og resultatene settes sammen.
 
@@ -194,7 +194,7 @@ Quicksort:
 
 **Dual-pivot quicksort:** Bruker to pivoter `p₁ ≤ p₂` og deler i tre områder: mindre enn `p₁`, mellom pivotene og større enn `p₂`. Hver del sorteres videre. Når pivotene er like, kan området med like elementer hoppes over. Det er en variant, ikke en garanti om at alle inndata blir raskere.
 
-## 1.5 Flettesortering
+### 1.5 Flettesortering
 
 **Idé:** Del tabellen i to omtrent like store deler, sorter hver del rekursivt, og flett de to sorterte delene sammen.
 
@@ -206,7 +206,7 @@ Quicksort:
 - Fordel: forutsigbar kjøretid.
 - Ulempe: ekstra minnebruk.
 
-## 1.6 Heapsort
+### 1.6 Heapsort
 
 Et **komplett binærtre** er fylt nivå for nivå fra venstre, med unntak av at siste nivå kan være ufullstendig.
 
@@ -229,7 +229,7 @@ Heapsort:
 - Fordel: garantert `O(n log n)` og lite ekstra minne.
 - Ulempe: ofte tregere enn quicksort i praksis fordi minnetilgangen er mindre lokal (mindre cache-vennlig).
 
-## 1.7 Nedre grense for sammenligningssortering
+### 1.7 Nedre grense for sammenligningssortering
 
 En **nedre grense** sier hvor rask en algoritme i beste fall kan være innenfor en bestemt modell.
 
@@ -239,7 +239,7 @@ Konsekvens: Ingen sammenligningsbasert sorteringsalgoritme kan ha `o(n log n)` k
 
 Dette gjelder ikke sortering som utnytter begrensede nøkkelområder eller sifre, som tellesortering og radix-sortering.
 
-## 1.8 Tellesortering
+### 1.8 Tellesortering
 
 **Idé:** Bruk nøkkelverdiene som indekser i en telletabell. Tell hvor mange ganger hver nøkkel forekommer. Bruk tellingene til å plassere elementene i riktig rekkefølge.
 
@@ -249,7 +249,7 @@ Dette gjelder ikke sortering som utnytter begrensede nøkkelområder eller sifre
 - Passer når nøkkelområdet er begrenset og ikke altfor stort.
 - Uegnet for vilkårlige desimaltall med svært mange mulige verdier.
 
-## 1.9 Radix-sortering
+### 1.9 Radix-sortering
 
 **Idé:** Sorter etter ett siffer om gangen. Vanlig LSD-radix starter med minst signifikante siffer og går mot mer signifikante sifre.
 
@@ -258,7 +258,7 @@ Hver runde må bruke en **stabil** sortering, slik at rekkefølgen fra tidligere
 - Kjøretid: `O(d(n+k))`, der `d` er antall sifre og `k` antall mulige sifferverdier.
 - Passer for nøkler med et fast eller begrenset antall sifre.
 
-## 1.10 Binærsøk
+### 1.10 Binærsøk
 
 **Forutsetning:** Tabellen må være sortert.
 
@@ -271,9 +271,9 @@ Søkeområdet halveres for hvert steg, så kjøretiden er `O(log n)`. I en vanli
 
 ---
 
-# DEL 2 - GRUNNLEGGENDE DATASTRUKTURER
+## DEL 2 - GRUNNLEGGENDE DATASTRUKTURER
 
-## 2.1 Abstrakt datatype
+### 2.1 Abstrakt datatype
 
 En **abstrakt datatype (ADT)** beskriver hvilke verdier og operasjoner en type tilbyr, uten å bestemme hvordan de er implementert.
 
@@ -285,7 +285,7 @@ Eksempel: En kø tilbyr `enqueue` (legg til bakerst), `dequeue` (ta ut fremst) o
 
 Skillet gjør at implementasjonen kan byttes uten at kode som bruker grensesnittet må skrives om.
 
-## 2.2 Tabell og lenket liste
+### 2.2 Tabell og lenket liste
 
 **Tabell/array:** Elementene ligger i sammenhengende minne og nås med indeks.
 - Indeksoppslag: `O(1)`.
@@ -303,7 +303,7 @@ Skillet gjør at implementasjonen kan byttes uten at kode som bruker grensesnitt
 
 **Viktig:** `O(1)` for en operasjon kan forutsette at du allerede har en peker/referanse til riktig node. Å finne noden kan koste `O(n)`.
 
-## 2.3 Stakk og kø
+### 2.3 Stakk og kø
 
 **Stakk (stack):** LIFO - *Last In, First Out*. Det siste elementet som legges inn, tas ut først.
 - `push`: legg på toppen.
@@ -322,7 +322,7 @@ En **sirkulær tabell** bruker indeksene `start` og `slutt`. Etter en operasjon 
 
 Kø brukes blant annet i bredde-først søk og Edmonds-Karp. Stakk brukes i dybde-først søk.
 
-## 2.4 Trær og begreper
+### 2.4 Trær og begreper
 
 Et **tre** er en hierarkisk datastruktur bygd av noder og forbindelser mellom dem.
 
@@ -341,7 +341,7 @@ Et **komplett binærtre** fylles nivå for nivå fra venstre. Det kan lagres eff
 - For indeks `i` (0-basert): venstre barn `2i+1`, høyre barn `2i+2`, forelder `⌊(i−1)/2⌋`.
 - Dette gjelder når barnet finnes.
 
-## 2.5 Traversering av binærtre
+### 2.5 Traversering av binærtre
 
 **Traversering** betyr å besøke alle nodene i en bestemt rekkefølge.
 
@@ -352,7 +352,7 @@ Et **komplett binærtre** fylles nivå for nivå fra venstre. Det kan lagres eff
 
 I et binært søketre gir inorden sortert rekkefølge.
 
-## 2.6 Binært søketre (BST)
+### 2.6 Binært søketre (BST)
 
 Et **binært søketre** er et binærtre med en ordensregel:
 - Alle nøkler i venstre subtre er mindre enn nodens nøkkel.
@@ -367,7 +367,7 @@ Søk, innsetting og sletting følger én vei nedover treet:
 
 Et sortert innsettingsforløp kan lage et skjevt tre, nesten som en lenket liste.
 
-## 2.7 AVL-tre
+### 2.7 AVL-tre
 
 Et **AVL-tre** er et selvbalanserende binært søketre. For hver node er forskjellen mellom høyden til venstre og høyre subtre høyst 1.
 
@@ -381,7 +381,7 @@ Når innsetting eller sletting gjør treet ubalansert, bruker man **rotasjoner**
 
 Rotasjonene bevarer søketreordenen, men endrer formen. Høyden holdes `O(log n)`, så søk, innsetting og sletting er `O(log n)`.
 
-## 2.8 Heap
+### 2.8 Heap
 
 En **heap** er et komplett binærtre med heap-egenskap:
 - **Min-heap:** forelder ≤ barna. Minste element ligger i rota.
@@ -407,7 +407,7 @@ Kostnad: `O(log n)`.
 
 **Bygge heap:** Kall `fiks_heap` fra siste indre node og opp til rota. Dette tar `Θ(n)`, ikke `Θ(n log n)`. Intuisjonen er at mange noder ligger nær bladene og flyttes svært lite.
 
-## 2.9 Prioritetskø
+### 2.9 Prioritetskø
 
 En **prioritetskø** er en abstrakt datatype der hvert element har en prioritet. Operasjonene gir tilgang til elementet med høyest eller lavest prioritet, avhengig av definisjonen.
 
@@ -421,7 +421,7 @@ Typiske operasjoner: sett inn, finn min/maks, fjern min/maks og endre prioritet.
 
 Prioritetskøer brukes blant annet i Dijkstra, Prim, Huffman-koding, hendelsessimulering og operativsystemer.
 
-## 2.10 Bit-operasjoner (støtteferdighet)
+### 2.10 Bit-operasjoner (støtteferdighet)
 
 Et tall kan representeres binært med bitene 0 og 1. Bit-operasjoner arbeider direkte på disse bitene.
 
@@ -436,9 +436,9 @@ Et tall kan representeres binært med bitene 0 og 1. Bit-operasjoner arbeider di
 
 ---
 
-# DEL 3 - HASHTABELLER
+## DEL 3 - HASHTABELLER
 
-## 3.1 Hashing og hashtabell
+### 3.1 Hashing og hashtabell
 
 En **hashtabell** lagrer elementer slik at en nøkkel kan brukes til å beregne hvor elementet skal ligge.
 
@@ -452,7 +452,7 @@ Ideelt får vi forventet `O(1)` for innsetting og oppslag. I verste fall, hvis m
 
 **Nøkkel:** Feltet vi bruker for å identifisere elementet, for eksempel personnummer eller navn.
 
-## 3.2 Fra tekst til tall
+### 3.2 Fra tekst til tall
 
 En hashfunksjon trenger et tallgrunnlag. Tegn kan representeres med tallverdier, for eksempel Unicode-kodepunkter.
 
@@ -464,7 +464,7 @@ Da påvirker både tegnet og plasseringen i teksten resultatet. «Per-Leif» og 
 
 I praksis bør man håndtere store tall kontrollert, for eksempel ved å ta modulo underveis. For norske navn må tegnsett og normalisering håndteres konsekvent: samme synlige navn skal behandles likt dersom systemet ønsker det.
 
-## 3.3 Kollisjon og lastfaktor
+### 3.3 Kollisjon og lastfaktor
 
 **Kollisjon:** To ulike nøkler får samme tabellindeks.
 
@@ -474,7 +474,7 @@ Ved åpen adressering må `α < 1`, siden hvert element må få sin egen tabellp
 
 **Rehashing:** Når tabellen blir for full, lager man en større tabell og setter inn alle elementene på nytt med den nye størrelsen. Det er nødvendig fordi hashindeksene avhenger av tabellstørrelsen.
 
-## 3.4 Kollisjonshåndtering
+### 3.4 Kollisjonshåndtering
 
 **Lenking:** Hver tabellplass peker til en liste med alle elementene som hasher dit. Oppslag må søke gjennom denne listen.
 
@@ -484,7 +484,7 @@ Ved åpen adressering må `α < 1`, siden hvert element må få sin egen tabellp
 - **Kvadratisk prøving:** Prøveavstanden vokser kvadratisk, for eksempel `h₁(k)+i²` modulo `m`. Kan redusere **primær klyngedannelse**: problemet der sammenhengende opptatte plasser vokser og gjør at nye kollisjoner samler seg i samme område. Valg av tabellstørrelse og formel påvirker om alle plasser nås.
 - **Dobbel hashing:** `h(k,i) = (h₁(k)+i·h₂(k)) mod m`. Den andre hashfunksjonen bestemmer skrittlengden.
 
-## 3.5 Dobbel hashing - krav og design
+### 3.5 Dobbel hashing - krav og design
 
 For dobbel hashing må `h₂(k)`:
 1. Aldri være 0, ellers prøves samme plass om igjen.
@@ -501,9 +501,9 @@ Da ligger `h₂` mellom 1 og `p−1`. Siden `p` er primtall, er alle disse verdi
 
 ---
 
-# DEL 4 - GRAFER
+## DEL 4 - GRAFER
 
-## 4.1 Hva er en graf?
+### 4.1 Hva er en graf?
 
 En **graf** består av:
 - **Noder/vertices (`V`):** objektene.
@@ -523,7 +523,7 @@ En **graf** består av:
 
 **Sammenhengende urettet graf:** Det finnes en sti mellom alle nodepar.
 
-## 4.2 Grafrepresentasjon
+### 4.2 Grafrepresentasjon
 
 **Naboliste:** For hver node lagres en liste over naboene.
 - Plass: `Θ(V+E)`.
@@ -537,7 +537,7 @@ En **graf** består av:
 
 En **glissen graf** har relativt få kanter sammenlignet med `V²`. En **tett graf** har mange kanter.
 
-## 4.3 Dybde-først søk (DFS)
+### 4.3 Dybde-først søk (DFS)
 
 DFS følger én vei så langt den kan før den går tilbake og prøver andre veier. Den kan implementeres rekursivt eller med en stakk.
 
@@ -552,7 +552,7 @@ Med naboliste: `O(V+E)`.
 
 DFS brukes blant annet til å undersøke sammenheng, finne sykler, topologisk sortering og sterkt sammenhengende komponenter.
 
-## 4.4 Bredde-først søk (BFS)
+### 4.4 Bredde-først søk (BFS)
 
 BFS besøker noder nivå for nivå fra startnoden. Den bruker en kø.
 
@@ -562,7 +562,7 @@ Med naboliste: `O(V+E)`.
 
 I en uvektet graf finner BFS korteste vei målt i antall kanter. Den finner ikke nødvendigvis lavest vektet vei dersom kantene har ulike vekter.
 
-## 4.5 Topologisk sortering og DAG
+### 4.5 Topologisk sortering og DAG
 
 En **rettet asyklisk graf (DAG)** er en rettet graf uten sykler.
 
@@ -580,7 +580,7 @@ Topologisk sortering er mulig hvis og bare hvis grafen er en DAG.
 
 Flere topologiske rekkefølger kan være gyldige.
 
-## 4.6 Sterkt sammenhengende komponenter
+### 4.6 Sterkt sammenhengende komponenter
 
 I en rettet graf er en **sterkt sammenhengende komponent (SSK)** en maksimal gruppe noder der alle nodene kan nå hverandre i begge retninger.
 
@@ -596,7 +596,7 @@ Kjøretid med naboliste: `Θ(V+E)`.
 
 En graf uten rettede sykler har bare enkeltstående noder som SSK-er.
 
-## 4.7 Korteste vei - problem og valg av algoritme
+### 4.7 Korteste vei - problem og valg av algoritme
 
 **Korteste vei:** En sti fra start til mål med minst mulig sum av kantvekter.
 
@@ -608,7 +608,7 @@ Velg algoritme etter grafens egenskaper:
 - Negative kantvekter kan forekomme: Bellman-Ford.
 - Navigasjon mot ett bestemt mål: A* eller ALT kan redusere hvor mange noder som undersøkes.
 
-## 4.8 Dijkstras algoritme
+### 4.8 Dijkstras algoritme
 
 Dijkstra finner korteste avstand fra én startnode til alle nåbare noder når alle kantvekter er ikke-negative.
 
@@ -629,7 +629,7 @@ Med binær heap og naboliste: typisk `O((V+E) log V)`.
 
 **Hvorfor ikke negative vekter?** Dijkstra bygger på at når noden med lavest foreløpig avstand tas ut, kan den regnes som ferdig. En negativ kant kan senere gi en billigere vei til en node som allerede er ferdig.
 
-## 4.9 Bellman-Ford
+### 4.9 Bellman-Ford
 
 Bellman-Ford finner korteste avstander fra én startnode og tillater negative kantvekter, så lenge det ikke finnes en relevant negativ sykel som gjør korteste avstand ubegrenset liten.
 
@@ -642,7 +642,7 @@ Hvorfor `V−1` runder? En korteste enkel sti kan ikke trenge mer enn `V−1` ka
 
 Kjøretid: `O(VE)`.
 
-## 4.10 A*
+### 4.10 A*
 
 A* er en korteste-vei-algoritme som prioriterer noder etter:
 
@@ -658,7 +658,7 @@ For å garantere optimal løsning må heuristikken ikke overvurdere den faktiske
 
 Dijkstra tilsvarer A* med `h(n)=0`. A* kan undersøke færre noder fordi den prioriterer i retning av målet.
 
-## 4.11 ALT
+### 4.11 ALT
 
 ALT er en videreutvikling av A*: **A*** + **L**andmarks + **T**riangle inequality (trekantulikhet).
 
@@ -681,7 +681,7 @@ Eksempler på grenser fra et landemerke `L`:
 
 Ta hensyn til ikke-negative grenser og bruk maksimum over landemerkene. Trekanten sikrer at estimatet ikke blir for høyt. ALT kan gi et langt bedre estimat enn null, men krever forhåndsberegning og lagringsplass.
 
-## 4.12 Minimalt spenntre (MST)
+### 4.12 Minimalt spenntre (MST)
 
 Et **spenntre** i en urettet graf er et sett kanter som:
 - kobler sammen alle nodene,
@@ -692,7 +692,7 @@ Et **minimalt spenntre (MST)** er et spenntre med lavest mulig sum av kantvekter
 
 Hvis grafen ikke er sammenhengende, finnes det ikke ett spenntre som dekker alle nodene. Da kan man i stedet finne en **spennskog**: et sett med ett spenntre for hver sammenhengende komponent. En minimal spennskog har lavest mulig totalvekt blant slike skoger.
 
-## 4.13 Prims algoritme
+### 4.13 Prims algoritme
 
 Prim bygger ett tre gradvis:
 1. Start med en vilkårlig node.
@@ -703,7 +703,7 @@ Prim bygger ett tre gradvis:
 
 Prioritetskø kan holde orden på billigste kjente kant til hver node. Med binær heap og naboliste: ofte `O(E log V)`.
 
-## 4.14 Kruskals algoritme og Union-Find
+### 4.14 Kruskals algoritme og Union-Find
 
 Kruskal bygger et spenntre ved å velge billige kanter globalt:
 1. Sorter alle kanter etter stigende vekt.
@@ -723,7 +723,7 @@ Optimaliseringer:
 
 Med disse optimaliseringene er operasjonene nesten konstante i praksis. Kruskals kjøretid domineres vanligvis av sorteringen: `O(E log E)`.
 
-## 4.15 Maksimal flyt
+### 4.15 Maksimal flyt
 
 En **flytnettverksgraf** er en rettet graf der hver kant har en kapasitet. Den har:
 - **Kilde:** noden flyten starter i.
@@ -742,7 +742,7 @@ Krav:
 
 **Flaskehals:** Minste restkapasitet langs en valgt vei. Det er den maksimale økningen vi kan sende langs hele veien.
 
-## 4.16 Ford-Fulkerson og Edmonds-Karp
+### 4.16 Ford-Fulkerson og Edmonds-Karp
 
 **Ford-Fulkerson:**
 1. Finn en flytøkende vei fra kilde til sluk i residualgrafen.
@@ -759,9 +759,9 @@ Krav:
 
 ---
 
-# DEL 5 - ALGORITMEDESIGN
+## DEL 5 - ALGORITMEDESIGN
 
-## 5.1 Del og hersk
+### 5.1 Del og hersk
 
 **Del og hersk** løser et problem ved å:
 1. Dele det i mindre delproblemer.
@@ -772,7 +772,7 @@ Eksempler: flettesortering, quicksort og binærsøk.
 
 Det er særlig nyttig når delproblemene er mindre og kan løses på samme måte. Rekurrensligninger brukes til å analysere kjøretiden.
 
-## 5.2 Dynamisk programmering
+### 5.2 Dynamisk programmering
 
 **Dynamisk programmering (DP)** brukes når løsningen kan bygges fra mindre delproblemer, og de samme delproblemene ellers ville blitt løst flere ganger.
 
@@ -796,7 +796,7 @@ To vanlige tilnærminger:
 
 **Ryggsekkproblemet:** Gitt gjenstander med vekt og verdi og en maksimal kapasitet `W`, velg gjenstander slik at total verdi maksimeres uten å overskride kapasiteten. En klassisk DP bruker tilstandene «første `i` gjenstander» og «kapasitet `w`». Kjøretid `O(nW)` for standardvarianten. Dette er pseudopolynomisk: avhenger av tallverdien `W`, ikke bare antall bits som trengs for å skrive `W`.
 
-## 5.3 Grådige algoritmer
+### 5.3 Grådige algoritmer
 
 En **grådig algoritme** velger det som ser best ut akkurat nå, uten å angre på tidligere valg.
 
@@ -810,7 +810,7 @@ Et lokalt godt valg gir ikke automatisk en globalt optimal løsning. For å begr
 
 **Kontrast mot DP:** Grådig algoritme tar et valg og går videre. DP sammenligner flere muligheter gjennom lagrede delresultater.
 
-## 5.4 Huffman-koding
+### 5.4 Huffman-koding
 
 **Prefikskode:** En kode der ingen tegnkode er prefiks av en annen tegnkode. Da kan bitstrømmen dekodes entydig uten skilletegn mellom tegnene.
 
@@ -828,7 +828,7 @@ En prioritetskø gjør det effektivt å hente ut de to laveste frekvensene.
 
 Ved dekoding går man fra rota etter bitene til man når et blad. Skriv tegnet og start på rota igjen.
 
-## 5.5 Aritmetisk koding
+### 5.5 Aritmetisk koding
 
 Aritmetisk koding representerer en hel melding som et intervall, og til slutt som et tall i intervallet. Hvert tegn snevrer inn intervallet etter sannsynligheten til tegnet.
 
@@ -838,9 +838,9 @@ Det er en tapsfri metode når intervallberegning og avrunding håndteres korrekt
 
 ---
 
-# DEL 6 - TEKSTSØK OG DATAKOMPRESJON
+## DEL 6 - TEKSTSØK OG DATAKOMPRESJON
 
-## 6.1 Tekstsøk
+### 6.1 Tekstsøk
 
 **Tekstsøk:** Finne hvor et mønster forekommer i en tekst.
 
@@ -854,7 +854,7 @@ La `n` være tekstlengden og `m` mønsterlengden.
 
 Verste kjøretid: `O(nm)`.
 
-## 6.2 Boyer-Moore
+### 6.2 Boyer-Moore
 
 Boyer-Moore sammenligner mønsteret fra høyre mot venstre. Når et tegn ikke stemmer, bruker algoritmen informasjon om mismatchen til å hoppe flere posisjoner framover.
 
@@ -862,7 +862,7 @@ Den **dårlige-tegn-regelen** bruker hvor tegnet fra teksten sist forekommer i m
 
 Dette gjør ofte algoritmen svært rask i praksis, fordi den kan hoppe over mange posisjoner. Enkelte varianter har likevel `O(nm)` i verste fall. Ikke bland sammen «ofte rask» med «alltid lineær».
 
-## 6.3 Datakompresjon
+### 6.3 Datakompresjon
 
 **Datakompresjon:** Representere data med færre biter ved å utnytte mønstre eller gjentakelser.
 
@@ -871,7 +871,7 @@ Dette gjør ofte algoritmen svært rask i praksis, fordi den kan hoppe over mang
 
 Algoritmene i dette emnet handler hovedsakelig om tapsfri kompresjon.
 
-## 6.4 Run-length-koding (RLE)
+### 6.4 Run-length-koding (RLE)
 
 RLE erstatter en sekvens av like tegn med tegnet og antallet repetisjoner.
 
@@ -879,7 +879,7 @@ Eksempel: `AAAAABBCC` kan representeres som `5A2B2C` i en enkel skjematisk varia
 
 Passer best når dataene inneholder lange repetisjoner. Hvis tegnene varierer hele tiden, kan resultatet bli større enn originalen.
 
-## 6.5 Lempel-Ziv 77 (LZ77)
+### 6.5 Lempel-Ziv 77 (LZ77)
 
 LZ77 leter etter tekst som allerede forekommer i et nylig område av teksten.
 
@@ -893,7 +893,7 @@ Et **glidende vindu** er området av nylig lest tekst som søket kan referere ti
 
 Dekoderen kan kopiere tegn fra tidligere dekodet tekst. Overlappende kopiering er mulig: tegn som nettopp er skrevet kan brukes videre i samme referanse.
 
-## 6.6 LZW
+### 6.6 LZW
 
 LZW bygger en ordbok over strenger mens teksten leses.
 
@@ -906,7 +906,7 @@ Prinsipp:
 
 Dekoderen kan bygge opp den samme ordboken i samme rekkefølge, slik at hele ordboken ikke trenger å sendes separat i den vanlige LZW-modellen.
 
-## 6.7 Deflate
+### 6.7 Deflate
 
 Deflate kombinerer:
 - LZ77-lignende referanser til gjentatte tekstsekvenser.
@@ -914,7 +914,7 @@ Deflate kombinerer:
 
 Det utnytter først gjentakelser ved å erstatte tekst med referanser, og koder deretter symbolene mer effektivt. Deflate brukes blant annet i ZIP og gzip. (PNG bruker også Deflate-komprimering.)
 
-## 6.8 Burrows-Wheeler-transformasjonen (BWT)
+### 6.8 Burrows-Wheeler-transformasjonen (BWT)
 
 BWT er en reversibel transformasjon som omorganiserer teksten slik at like tegn ofte samles. Den komprimerer ikke data alene, men gjør teksten mer egnet for etterfølgende kompresjon.
 
@@ -931,15 +931,15 @@ Etter BWT kan data få lange grupper av like tegn. Da kan RLE eller Huffman gjø
 
 ---
 
-# DEL 7 - BEREGNBARHET OG KOMPLEKSITETSKLASSER
+## DEL 7 - BEREGNBARHET OG KOMPLEKSITETSKLASSER
 
-## 7.1 Polynomisk tid
+### 7.1 Polynomisk tid
 
 En algoritme har **polynomisk kjøretid** hvis kjøretiden kan begrenses av et polynom i inputstørrelsen, for eksempel `O(n)`, `O(n²)` eller `O(n³)`.
 
 Polynomisk tid brukes ofte som en praktisk grense mellom problemer vi kaller effektive og problemer som kan bli svært kostbare. Det er en teoretisk forenkling: også `n^100` er polynomisk, men kan være ubrukelig i praksis.
 
-## 7.2 P
+### 7.2 P
 
 **P** er mengden beslutningsproblemer som kan løses i polynomisk tid av en deterministisk algoritme.
 
@@ -947,7 +947,7 @@ Et **beslutningsproblem** er et problem der svaret er ja eller nei.
 
 Eksempel: «Finnes det en sti mellom A og B?» er et beslutningsproblem.
 
-## 7.3 NP
+### 7.3 NP
 
 **NP** er mengden beslutningsproblemer der et foreslått ja-svar kan verifiseres i polynomisk tid.
 
@@ -957,7 +957,7 @@ Eksempel: For et foreslått svar på et Hamilton-sti-problem kan vi kontrollere 
 
 Alle problemer i P ligger også i NP: Hvis vi kan finne svaret effektivt, kan vi også kontrollere det effektivt.
 
-## 7.4 NP-hard og NP-komplett
+### 7.4 NP-hard og NP-komplett
 
 **Polynomisk reduksjon:** En effektiv omforming fra problem A til problem B slik at en løsning på B kan brukes til å løse A.
 
@@ -981,7 +981,7 @@ Kjente eksempler:
 - Delmengdesum.
 - Handelsreisende-problemet i beslutningsversjon.
 
-## 7.5 P mot NP
+### 7.5 P mot NP
 
 Spørsmålet **P = NP?** er om alle problemer der et ja-svar kan verifiseres effektivt, også kan løses effektivt.
 
@@ -989,7 +989,7 @@ Det er ikke kjent om `P = NP` eller `P ≠ NP`.
 
 Hvis ett NP-komplett problem kan løses i polynomisk tid, følger det at alle problemer i NP kan løses i polynomisk tid, og dermed `P = NP`.
 
-## 7.6 Halting-problemet
+### 7.6 Halting-problemet
 
 **Halting-problemet:** Gitt et program og en input, avgjør om programmet stopper eller fortsetter å kjøre for alltid.
 
@@ -1001,7 +1001,7 @@ Det finnes ingen algoritme som kan løse dette korrekt for alle mulige programme
 
 Når D kjøres på seg selv, motsier begge mulige svar H. Derfor kan en slik generell H ikke finnes.
 
-## 7.7 Rice's teorem
+### 7.7 Rice's teorem
 
 Rice's teorem sier, grovt formulert, at enhver ikke-triviell egenskap ved hva et program beregner (programmets semantiske oppførsel) er ubestemmelig i det generelle tilfellet.
 
@@ -1014,9 +1014,9 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 
 ---
 
-# DEL 8 - SAMMENLIGNINGER DU MÅ KUNNE
+## DEL 8 - SAMMENLIGNINGER DU MÅ KUNNE
 
-## Sortering
+### Sortering
 
 | Algoritme | Beste | Gjennomsnitt | Verste | Stabil? | Ekstra plass / kommentar |
 |---|---:|---:|---:|---|---|
@@ -1028,7 +1028,7 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 | Tellesort | `O(n+k)` | `O(n+k)` | `O(n+k)` | Kan være | Krever begrenset nøkkelområde |
 | Radix | `O(d(n+k))` | `O(d(n+k))` | `O(d(n+k))` | Ja med stabil delsortering | Sifferbasert |
 
-## Korteste vei
+### Korteste vei
 
 | Algoritme | Vekter | Hovedidé | Typisk kjøretid |
 |---|---|---|---|
@@ -1038,7 +1038,7 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 | A* | Vanligvis ikke-negative | Dijkstra + estimat til mål | Avhenger av heuristikk |
 | ALT | Veigraf med relevante avstander | A* + forhåndsberegnede landemerker | Avhenger av søk; mer preprosessering |
 
-## Datastrukturer - valg
+### Datastrukturer - valg
 
 - Trenger raskt indeksoppslag: tabell.
 - Trenger hyppig innsetting/fjerning ved kjent posisjon: lenket liste.
@@ -1051,9 +1051,9 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 
 ---
 
-# DEL 9 - EKSAMENSMETODE
+## DEL 9 - EKSAMENSMETODE
 
-## Kjøretidsanalyse
+### Kjøretidsanalyse
 For hvert program:
 1. Finn inputparameterne.
 2. Tell runder i hver løkke.
@@ -1064,7 +1064,7 @@ For hvert program:
 7. Forenkle først til slutt.
 8. Skriv `Θ` når øvre og nedre grense er like godt begrunnet; ellers oppgi `O` og `Ω`.
 
-## Datastruktur
+### Datastruktur
 Når du får en struktur:
 1. Definer strukturen og invariantene (reglene som alltid må holde).
 2. Vis operasjonene i riktig rekkefølge.
@@ -1072,14 +1072,14 @@ Når du får en struktur:
 4. Oppgi kjøretid og forklar hva som gjør den slik.
 5. Nevn forutsetninger, for eksempel «noden er allerede kjent».
 
-## Graf
+### Graf
 1. Skriv opp noder og rettede/urettede kanter.
 2. Følg pilretningen - ikke anta at en rettet kant kan brukes baklengs.
 3. Skill mellom kantvekt, kapasitet og antall kanter.
 4. Vis alle mellomsteg i BFS, Dijkstra, flyt og MST.
 5. Ved umulig oppgave: forklar den konkrete grunnen (sykel, ikke-sammenhengende graf, negativ sykel osv.).
 
-## Teori
+### Teori
 Et godt kortsvar bør ha:
 1. Definisjon.
 2. Hvordan metoden virker, i riktig rekkefølge.
@@ -1087,12 +1087,12 @@ Et godt kortsvar bør ha:
 4. Kjøretid eller begrensning.
 5. Et bruksområde eller en sammenligning hvis oppgaven ber om det.
 
-## Slik sikrer du delvis uttelling
+### Slik sikrer du delvis uttelling
 Skriv fremgangsmåten og mellomregningen. Ikke bare skriv sluttresultatet. Men hold deg til det oppgaven spør om; irrelevante pensumbegreper gir ikke ekstra uttelling.
 
 ---
 
-# DEL 10 - PRIORITERING MOT EKSAMEN
+## DEL 10 - PRIORITERING MOT EKSAMEN
 
 Emneinnholdet og de to siste eksamenssettene peker mot at du må kunne både regneoppgaver og forklaringsoppgaver. Øv særlig på:
 
@@ -1106,7 +1106,7 @@ Emneinnholdet og de to siste eksamenssettene peker mot at du må kunne både reg
 **A-nivå betyr:** Du kan ikke bare gjengi at Dijkstra er `O((V+E)log V)`. Du kan forklare hvorfor prioritetskøen brukes, utføre relakseringene, vise hvorfor negative vekter bryter forutsetningen, og kontrollere svaret.
 
 
-## 6.9 BWT - gjennomregnet eksempel fra eksamenssettet
+### 6.9 BWT - gjennomregnet eksempel fra eksamenssettet
 
 Transformer ordet `ratata`. Legg først til et unikt sluttsymbol `*`:
 
@@ -1141,7 +1141,7 @@ Siste kolonne blir **`rtt*aaa`**. Dette er BWT-resultatet. Hvis sluttsymbolet so
 For å reversere transformasjonen må man også vite hvilken rad som var den opprinnelige teksten. BWT er reversibel når denne informasjonen og sluttsymbolet er bevart.
 
 
-## 2.11 B-tre - tillegg fra hjelpearket
+### 2.11 B-tre - tillegg fra hjelpearket
 
 Et **B-tre** er et balansert søketre der én node kan inneholde flere sorterte nøkler og ha flere barn. Det er laget for lagring der data leses i blokker, for eksempel databaser og filsystemer.
 
