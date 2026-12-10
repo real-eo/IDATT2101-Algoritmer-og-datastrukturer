@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tankekart: Algoritmer og datastrukturer (IDATT2101)</title>
+<style>
+:root{--bg:#fff;--bg2:#fff;--fg:#111;--mut:#666;--ln:#9aa1a9;--lk:#6b7480;--hl:#d4691a;--ok:#62b939;--pn:#f1f1ef;--up:#1a6fd4;--c0:#2a7ab0;--c1:#8e44ad;--c2:#1f9d7a;--c3:#b9770e;--c4:#c0392b;--c5:#5b6fd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--bg2:#1d1f25;--fg:#eee;--mut:#9a9a9a;--ln:#566;--lk:#8a94a0;--hl:#ff9a4d;--ok:#87ff4e;--pn:#202226;--up:#5aa2ff;--c0:#5aaee6;--c1:#c58be0;--c2:#4fd1a8;--c3:#e8b04a;--c4:#ff7b6b;--c5:#8f9ff0}}
+:root[data-theme="dark"]{--bg:#15161a;--bg2:#1d1f25;--fg:#eee;--mut:#9a9a9a;--ln:#566;--lk:#8a94a0;--hl:#ff9a4d;--ok:#87ff4e;--pn:#202226;--up:#5aa2ff;--c0:#5aaee6;--c1:#c58be0;--c2:#4fd1a8;--c3:#e8b04a;--c4:#ff7b6b;--c5:#8f9ff0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:52px 16px 4px;max-width:900px}
+h1{font:400 26px/1.1 Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.5px;margin:0 0 6px}
+p{margin:4px 0;color:var(--mut)}
+.w{overflow:auto;padding:0 8px}
+svg{display:block;margin:0 auto;max-width:none}
+.t{stroke:var(--ln);stroke-width:1;opacity:.6}.t.dim{opacity:.08}
+.x{fill:none;stroke:var(--lk);stroke-width:1.3;opacity:.55}.x.hl{stroke:var(--hl);stroke-width:2.6;opacity:1}.x.dim{opacity:.06}
+.lb{font:600 11px system-ui,sans-serif;fill:var(--hl);paint-order:stroke;stroke:var(--bg);stroke-width:4px;text-anchor:middle;display:none}.lb.on{display:block}
+.n{cursor:pointer}.n rect{fill:var(--bg2);stroke:var(--cc);stroke-width:2}
+.n text{fill:var(--fg);font:11.5px system-ui,sans-serif;text-anchor:middle}
+.n.hub rect{fill:var(--cc)}.n.hub text{fill:#fff;font-weight:700;font-size:13px}
+.n.done rect{fill:var(--cc)}.n.done text{fill:#111}
+.n.nb rect{stroke:var(--hl);stroke-width:3.5}
+.n.me rect{stroke:var(--fg);stroke-width:4}.n.me.done rect{fill:color-mix(in srgb,var(--bg2) 45%,var(--ok))}
+.n.dim{opacity:.22}
+#p{position:sticky;bottom:0;background:var(--pn);border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));font-size:13px}
+#p button{font:inherit;background:none;border:1px solid var(--ln);border-radius:12px;padding:1px 8px;margin:2px 3px 2px 0;color:var(--fg);cursor:pointer;text-align:left}
+#p .tt{font-weight:600;margin-bottom:3px}.r{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#p label{white-space:nowrap;cursor:pointer;font-weight:600}
+#p input{width:18px;height:18px;vertical-align:-4px;margin-right:4px;accent-color:var(--ok)}
+#zb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;display:flex;gap:4px;z-index:5}
+#zb button{font:600 14px system-ui,sans-serif;min-width:32px;height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer}
+#zb button.rs{background:#d33;border-color:#d33;color:#fff}
+
+:root{--sg:#e9ecf1;--er:#d33}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg:#262a33;--er:#ff6464}}
+:root[data-theme="dark"]{--sg:#262a33;--er:#ff6464}
+#p #pb,#p #fb,#p #df{padding:4px 14px;font-weight:600;white-space:nowrap;flex:none}
+#p #pb:hover,#p #fb:hover,#p #df:hover{background:var(--bg2)}
+#pr,#fc,#dp{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;background:var(--bg);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 52px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);--cc:var(--c0)}
+#pr.on,#fc.on,#dp.on{display:flex}
+#px,#fx,#dx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;font:600 14px system-ui,sans-serif;height:32px;padding:0 12px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer}
+#pm,#fm,#dm{width:min(980px,100%);flex:1;display:flex;flex-direction:column}
+#seg,#fseg,#dseg{display:flex;border:2px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--sg)}
+.sg{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;min-height:44px;font:600 12.5px/1.25 system-ui,sans-serif;color:var(--cc);transition:background-color .25s,color .25s}
+.sg+.sg{border-left:1px solid var(--ln)}
+.sg.on{background:var(--cc);color:#fff}
+.sg .sh{display:none}
+@media(max-width:700px){.sg .lg{display:none}.sg .sh{display:inline}.sg{font-size:11.5px;padding:8px 2px}}
+#tp,#ftp{width:82%;box-sizing:border-box;margin:10px auto 0;padding:9px 16px;border-radius:14px;background:var(--cc);color:#fff;font:600 13.5px/1.3 system-ui,sans-serif;text-align:center;transition:background-color .25s}
+#mid,#fmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+#qq,#fqq{text-align:center;color:var(--cc);font:600 18px/1.35 system-ui,sans-serif;margin-bottom:22px;transition:color .25s}
+#qq a,#fqq a{color:inherit;text-decoration:none}#qq a:hover,#fqq a:hover{text-decoration:underline}
+#ta{position:relative;font:24px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;user-select:none;-webkit-user-select:none;cursor:text;overflow-wrap:anywhere}
+#ta i{font-style:normal;color:var(--mut);opacity:.5}
+#ta i.c{color:var(--fg);opacity:1}
+#ta i.e,#ta i.x{color:var(--er);opacity:1}
+#ta .w.bd{text-decoration:underline;text-decoration-color:var(--er);text-decoration-thickness:2px;text-underline-offset:4px}
+#cr{position:absolute;width:2px;border-radius:1px;background:var(--cc);pointer-events:none;animation:bk 1.06s step-end infinite}
+#cr.off{display:none}
+@keyframes bk{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+#cb{align-self:center;margin-top:36px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#cb button{height:32px;min-width:44px;padding:0 14px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;font:600 13px system-ui,sans-serif}
+#cb button.on{background:var(--cc);border-color:var(--cc);color:#fff}
+#cb svg{width:18px;height:18px;fill:currentColor}
+#tw{transition:filter .2s}#ta.hide #tw{filter:blur(9px)}
+#ti{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
+#fmid{justify-content:flex-start;padding:14px 0}#ftp{display:none}
+#fseg .sg{cursor:pointer;user-select:none}#fseg .sg:not(.sel){color:#555;background:color-mix(in srgb,#555 14%,transparent)}#fseg .sg.sel:not(.on){background:color-mix(in srgb,var(--cc) 14%,transparent)}
+#fqq{margin:38px 0 30px;font-size:20px}.fcd span{display:block;width:100%}#fqq,.fcd{transition:transform .2s,opacity .2s}#fqq.gone{opacity:0;transform:scale(.9)}
+#fgrid{display:grid;gap:6px;width:100%;height:max(320px,calc(100vh - 400px));margin:0 auto;animation:fi .15s}@keyframes fi{from{opacity:0}to{opacity:1}}
+.fcd{background:#fff;color:#000;border:1px solid var(--ln);border-radius:8px;padding:8px 11px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;line-height:1.2;overflow-wrap:anywhere}
+.fcd:hover{box-shadow:0 0 0 2px var(--cc)}.fcd.bad{background:#f6c8c8;opacity:.55;cursor:default;box-shadow:none}.fcd.fade{opacity:.3;cursor:default}.fcd.good{background:#dff5d2;box-shadow:0 0 0 4px var(--ok);opacity:1}.fcd.gone{transform:scale(.4);opacity:0}
+#fctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:14px;font:600 13px system-ui,sans-serif;color:var(--fg)}
+#fctl button{height:30px;min-width:34px;padding:0 12px;border:1px solid var(--ln);border-radius:15px;background:var(--pn);color:var(--fg);cursor:pointer;font:600 13px system-ui,sans-serif}#fctl button.on{background:var(--cc);border-color:var(--cc);color:#fff}
+#dseg .sg{cursor:pointer;user-select:none}#dseg .sg.sel{background:color-mix(in srgb,var(--cc) 14%,transparent)}#dseg .sg:not(.sel){color:#555;background:color-mix(in srgb,#555 14%,transparent)}
+#dtl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:26px 0 6px}
+#dtl{position:relative;height:32px}#dsp{display:none}#dgr{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px}#dct{white-space:nowrap}@media(max-width:760px){#dtl{height:auto}#dtl>*{position:static!important;transform:none!important}#dsp{display:none}}#dtl input{position:absolute;left:0;top:0;width:260px;box-sizing:border-box;height:32px;border:1px solid var(--ln);border-radius:16px;padding:0 14px;background:var(--pn);color:var(--fg);font:14px system-ui,sans-serif}
+#dtl button{height:32px;padding:0 14px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer;font:600 13px system-ui,sans-serif}#dtl button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}#dct{font:600 13px system-ui,sans-serif;color:var(--mut)}
+.dpt{margin:26px 0 0}.dpt h2{margin:0 0 12px;padding:10px 18px;border-radius:14px;background:var(--cc);color:#fff;font:700 15px/1.3 system-ui,sans-serif}
+.dsb{margin:0 0 20px;border-left:4px solid var(--cc);padding:1px 0 1px 14px}.dsb h3{margin:12px 0 10px;color:var(--cc);font:700 14.5px/1.3 system-ui,sans-serif}
+.di{padding:10px 14px;margin:0 0 8px;border:1px solid var(--ln);border-radius:10px;background:var(--pn)}.dq{color:var(--cc);font:600 15px/1.35 system-ui,sans-serif}.da{margin-top:4px;color:var(--fg);font:14.5px/1.55 system-ui,sans-serif}
+.dq a{color:inherit;text-decoration:none}.dq a:hover{text-decoration:underline}.dg{margin-left:8px;padding:1px 8px;border-radius:9px;background:var(--cc);color:#fff;font:600 11px system-ui,sans-serif;vertical-align:1px}
+#fo,#di2{display:none}
+</style></head><body>
+<header><h1>Tankekart: Algoritmer og datastrukturer (IDATT2101)</h1>
+<p>Seks deler i kursets rekkefølge, med klokka fra toppen. Tynne linjer = hører til en del. Buede linjer = sammenhenger på tvers (hva som bruker hva); trykk på et begrep for å se dem med forklaring. Kryss av «Gjennomført» i panelet (eller trykk mellomrom). Trykk på bakgrunnen for å fjerne markeringen.</p></header>
+<div id="zb"><button data-z="out" title="Zoom ut">−</button><button data-z="in" title="Zoom inn">+</button><button data-z="fit" title="Tilpass bredden">Tilpass</button><button data-z="reset" class="rs" title="Tilbakestill zoom">Reset</button></div>
+<div class="w"><svg id="g"></svg></div>
+<div id="p"></div>
+<div id="pr"><button id="px" title="Avslutt (Esc)">Avslutt</button><div id="pm"><div id="seg"></div><div id="tp"></div><div id="mid"><div id="qq"></div><div id="ta"><div id="tw"></div><div id="cr"></div></div><div id="cb"><button id="bk" title="Tilbake (Shift+Tab)" aria-label="Tilbake"><svg viewBox="0 0 24 24"><path d="M21 5l-8 7 8 7zM13 5l-8 7 8 7zM5 5H3v14h2z"/></svg></button><button id="sf" class="on" title="Shuffle av/på" aria-pressed="true">Shuffle</button><button id="hd" title="Skjul teksten til du trykker Enter" aria-pressed="false">Skjul</button><button id="sk" title="Hopp over (Tab)" aria-label="Hopp over"><svg viewBox="0 0 24 24"><path d="M3 5l8 7-8 7zM11 5l8 7-8 7zM19 5h2v14h-2z"/></svg></button></div></div></div><textarea id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div id="fc"><button id="fx" title="Avslutt (Esc)">Avslutt</button><div id="fm"><div id="fseg"></div><div id="ftp"></div><div id="fmid"><div id="fqq"></div><div id="fgrid"></div><div id="fctl"><span>Rutenett</span><button id="fdn">−</button><b id="fn"></b><button id="fup">+</button><span>Ekstra sjanser</span><button data-x="0">0</button><button data-x="1">1</button><button data-x="2">2</button><button id="fo">Kun idéer og filosofer</button><span id="fs"></span></div></div></div></div>
+<div id="dp"><button id="dx" title="Avslutt (Esc)">Avslutt</button><div id="dm"><div id="dseg"></div><div id="dtl"><span id="dsp"></span><input id="dsr" type="search" placeholder="Søk i definisjoner"><span id="dgr"><span id="dct"></span><button id="di2" class="on">Idéer og filosofer</button></span></div><div id="dls"></div></div></div>
+<script>const QA={"k1": [["hva er en algoritme", "En algoritme er en presis trinnvis oppskrift som løser et problem og alltid terminerer"], ["hvordan måler vi kjøretid i algoritmeanalyse", "Som antall grunnleggende operasjoner som en funksjon av inputstørrelsen n, uavhengig av maskin og språk"]], "k2": [["hva er asymptotisk notasjon", "Asymptotisk notasjon beskriver hvordan kjøretiden vokser når n blir stor, uten konstantfaktorer og lavere ledd"], ["hva betyr O, Omega og Theta", "O er øvre grense, Omega er nedre grense, og Theta er både øvre og nedre grense, altså en stram vekstrate"]], "k3": [["hva er de vanlige vekstratene i stigende rekkefølge", "O(1), O(log n), O(n), O(n log n), O(n^2), O(n^3), O(2^n) og O(n!)"], ["hvorfor er forskjellen på n log n og n² viktig i praksis", "Ved stor n er n log n brukbar mens n^2 blir uakseptabelt tregt, for eksempel for en million elementer"]], "k4": [["hva er forskjellen på beste, verste og gjennomsnittlig tilfelle", "Beste og verste tilfelle er laveste og høyeste kjøretid over alle input av størrelse n, gjennomsnittet er forventet kjøretid over en fordeling av input"], ["hvorfor oppgir vi vanligvis verste tilfelle", "Verste tilfelle er en garanti som alltid holder, uavhengig av hvilken input programmet får"]], "k5": [["hvordan analyserer du nøstede og etterfølgende løkker", "Nøstede løkker multipliseres, etterfølgende løkker legges sammen, og det største leddet dominerer"], ["hvordan finner du kjøretiden når løkkene har ulike parametere som a og b", "Uttrykk kjøretiden med hver parameter, for eksempel O(a*b + b), og ikke forenkle bort en parameter som ikke er konstant"]], "k6": [["hva er rekursjon", "Rekursjon er når en metode kaller seg selv på et mindre delproblem, med et basistilfelle som stopper kallene"], ["hva skjer med kallstakken ved rekursjon", "Hvert kall legger en ny ramme på kallstakken, og for dyp rekursjon kan gi stackoverflow"]], "k7": [["hva er en rekurrensligning", "En ligning som uttrykker T(n) ved kjøretiden til mindre input, for eksempel T(n) = 2T(n/2) + n"], ["hvordan kan en rekurrens løses", "Ved å utfolde rekurrensen, tegne rekursjonstreet eller bruke mestermetoden"]], "k8": [["hva sier mestermetoden", "For T(n) = aT(n/b) + f(n) sammenlignes f(n) med n^(log_b a), og det største avgjør kjøretiden"], ["hva er de tre tilfellene i mestermetoden", "Er f(n) mindre blir svaret n^(log_b a), er de like får vi en ekstra faktor log n, og er f(n) større blir svaret f(n)"]], "s1": [["hva er sorteringsproblemet", "Å ordne elementer i stigende eller synkende rekkefølge etter en nøkkel"], ["hva betyr det at en sortering er stabil og in-place", "Stabil betyr at like elementer beholder rekkefølgen. In-place betyr at den bruker bare O(1) ekstra minne utenom inputtabellen"]], "s2": [["hvordan virker innsettingssortering", "Den tar ett element av gangen og setter det inn på riktig plass i den allerede sorterte delen"], ["hva er kjøretiden til innsettingssortering", "O(n^2) i verste tilfelle og O(n) hvis tabellen er nesten sortert, så den er bra for små tabeller"]], "s3": [["hvordan virker utvalgssortering", "Den finner minste element i resten av tabellen og bytter det inn på neste plass, helt til alt er sortert"], ["hva er kjøretiden til utvalgssortering", "Alltid O(n^2) sammenligninger, men bare O(n) bytter"]], "s4": [["hvordan virker quicksort", "Den velger en pivot, deler tabellen i mindre og større enn pivot, og sorterer delene rekursivt"], ["hva er kjøretiden til quicksort", "O(n log n) i gjennomsnitt og O(n^2) i verste tilfelle, og den er in-place men ikke stabil"]], "s5": [["hvordan velges pivot i quicksort", "Tilfeldig eller som median av tre elementer, for å unngå dårlig deling på sorterte input"], ["hvordan virker dual pivot quicksort", "Den bruker to pivoter og deler i tre deler: mindre enn den første, mellom dem, og større enn den andre"]], "s6": [["hvordan virker flettesortering", "Den deler tabellen i to halvdeler, sorterer begge rekursivt og fletter dem sammen til én sortert tabell"], ["hva er fordeler og ulemper med flettesortering", "Alltid O(n log n) og stabil, men trenger O(n) ekstra plass"]], "s7": [["hvordan virker heapsort", "Den bygger en maks-heap av tabellen og flytter gjentatte ganger roten bakerst mens heapen krymper"], ["hvordan sammenlignes heapsort og quicksort", "Heapsort har garantert O(n log n) og er in-place, men er ofte tregere i praksis enn quicksort på grunn av dårlig cachebruk"]], "s8": [["hva er den nedre grensen for sammenligningsbasert sortering", "Omega(n log n), fordi beslutningstreet må ha minst n! blader og dermed høyde minst log(n!)"]], "s9": [["hvordan virker tellesortering", "Den teller hvor mange ganger hver nøkkel forekommer og regner ut plassene, uten å sammenligne elementer"], ["hva er kjøretiden til tellesortering", "O(n + k) der k er størrelsen på nøkkelområdet, og den er stabil"]], "s10": [["hvordan virker radix-sortering", "Den sorterer etter ett siffer om gangen, fra minst signifikante, med en stabil sortering som tellesortering"], ["hva er kjøretiden til radix-sortering", "O(d(n + k)) for d siffer med k mulige verdier per siffer"]], "s11": [["hvordan virker binærsøk", "Den sammenligner med midtelementet i en sortert tabell og fortsetter i riktig halvdel"], ["hva er kjøretiden til binærsøk", "O(log n), men tabellen må være sortert"]], "d1": [["hva er en abstrakt datatype", "En beskrivelse av hvilke operasjoner en datastruktur har, uten å si hvordan den er implementert"], ["hvorfor skiller vi grensesnitt fra implementasjon", "Fordi implementasjonen kan byttes ut uten at koden som bruker den må endres"]], "d2": [["hva er en lenket liste", "Noder som hver inneholder data og en peker til neste node"], ["hva er kjøretidene til en lenket liste", "O(1) innsetting først, men O(n) oppslag på posisjon eller verdi"]], "d3": [["hva er en stakk og en kø", "Stakk er LIFO: sist inn først ut. Kø er FIFO: først inn først ut"], ["hva er kjøretiden til stakk- og køoperasjoner", "Innsetting og fjerning er O(1) med en tabell eller lenket liste"]], "d4": [["hva er et tre og hvilke begreper brukes", "Et tre er en hierarkisk struktur med rot, noder, barn, blader, dybde og høyde"], ["hva er et binærtre", "Et tre der hver node har høyst to barn, venstre og høyre"]], "d5": [["hva er de fire traverseringene av et binærtre", "Preorden, inorden, postorden og nivåorden"], ["hvilken traversering gir sortert rekkefølge i et binært søketre", "Inorden, siden den besøker venstre subtre, noden og så høyre subtre"]], "d6": [["hva er et binært søketre", "Et binærtre der alt i venstre subtre er mindre enn noden og alt i høyre er større"], ["hva er kjøretiden til søk i et binært søketre", "O(høyden), som er O(log n) hvis treet er balansert men O(n) hvis det er degenerert"]], "d7": [["hva er et AVL-tre", "Et binært søketre der høydeforskjellen mellom subtrærne til hver node er høyst én"], ["hvordan holdes et AVL-tre balansert", "Med enkle og doble rotasjoner etter innsetting og sletting, slik at høyden er O(log n)"]], "d8": [["hva er en heap", "Et komplett binærtre lagret i en tabell der forelderen alltid er mindre (min-heap) eller større (maks-heap) enn barna"], ["hvordan settes et element inn i en min-heap", "Sett det sist i tabellen og la det boble opp ved å bytte med forelderen så lenge det er mindre, O(log n)"]], "d9": [["hva er en prioritetskø", "En datastruktur som raskt gir elementet med høyest prioritet, med innsetting, fjerning av minste og endring av prioritet"], ["hva er kjøretidene til en prioritetskø som heap mot usortert tabell", "Heap: O(log n) for innsetting og fjerning av minste. Usortert tabell: O(1) innsetting men O(n) for å finne og fjerne minste"], ["hva brukes prioritetskøer til", "Blant annet Dijkstras og Prims algoritme, Huffman-koding og hendelsessimulering"]], "d10": [["hva er bit-operasjoner", "Operasjoner direkte på bitene i et tall: AND, OR, XOR, NOT og skift"], ["hvorfor er bit-operasjoner nyttige i algoritmer", "De er raske og brukes til maskering, to-potens-størrelser og hashfunksjoner"]], "d11": [["hva er en hashtabell", "En tabell der nøkkelen gjøres om til en indeks med en hashfunksjon, slik at oppslag er O(1) i gjennomsnitt"], ["når får en hashtabell dårlig ytelse", "Når mange nøkler kolliderer, i verste tilfelle O(n) per oppslag"]], "d12": [["hva er en god hashfunksjon", "En som er rask å regne ut og sprer nøklene jevnt utover tabellen"], ["hvordan gjøres tekststrenger om til tall for hashing", "Ved å kombinere tegnene med vekter, for eksempel tegn ganger potenser av en konstant, og så ta rest mod tabellstørrelsen"]], "d13": [["hva er en kollisjon og hvordan håndteres den", "To nøkler får samme indeks. Den håndteres med lenking (liste per plass) eller åpen adressering (prøve andre plasser)"], ["hva er lineær og kvadratisk prøving", "Åpen adressering der neste plass er h+1, h+2 og så videre (lineær) eller h+1^2, h+2^2 og så videre (kvadratisk)"]], "d14": [["hva er dobbel hashing", "Åpen adressering der avstanden mellom prøvingene bestemmes av en andre hashfunksjon h2(k)"], ["hva krever den andre hashfunksjonen i dobbel hashing", "At h2 aldri blir 0 og er relativt prim til tabellstørrelsen, for eksempel ved primtallsstørrelse"]], "d15": [["hva er lastfaktoren i en hashtabell", "Forholdet n/m mellom antall elementer og tabellstørrelse"], ["hva er rehashing", "Å lage en større tabell og sette inn alle elementene på nytt når lastfaktoren blir for høy"]], "g1": [["hva er en graf", "En mengde noder forbundet av kanter, som kan være rettet eller urettet og vektet eller uvektet"], ["hva er forskjellen på nabomatrise og naboliste", "Nabomatrise bruker O(V^2) plass og gir O(1) kantsjekk. Naboliste bruker O(V+E) plass og er best for glisne grafer"]], "g2": [["hvordan virker dybde-først søk", "Det følger en sti så dypt som mulig før det går tilbake, med rekursjon eller en stakk"], ["hva er kjøretiden til dybde-først og bredde-først søk", "O(V + E) med naboliste"]], "g3": [["hvordan virker bredde-først søk", "Det besøker noder nivå for nivå ved hjelp av en kø"], ["hva finner bredde-først søk", "Korteste vei målt i antall kanter i en uvektet graf"]], "g4": [["hva er topologisk sortering", "En rekkefølge på nodene slik at alle kanter går fra tidligere til senere noder"], ["når er topologisk sortering mulig", "Bare for rettede grafer uten sykler (DAG), og den lages med DFS-slutttid eller ved å fjerne noder uten innkommende kanter"]], "g5": [["hva er sterkt sammenhengende komponenter", "Maksimale mengder noder der det finnes en sti begge veier mellom alle par"], ["hvordan finnes sterkt sammenhengende komponenter", "Med to DFS-runder: én på grafen for slutttider og én på den reverserte grafen i omvendt slutttidsrekkefølge"]], "g6": [["hva er korteste vei-problemet", "Å finne stien med lavest sum av kantvekter fra en startnode til andre noder"], ["hvilke algoritmer brukes for korteste vei", "BFS for uvektede grafer, Dijkstra for ikke-negative vekter og Bellman-Ford når negative vekter er tillatt"]], "g7": [["hvordan virker Dijkstras algoritme", "Den tar alltid ut noden med minst kjent avstand fra en prioritetskø og slapper kantene ut fra den"], ["hva er kjøretiden og begrensningen til Dijkstra", "O((V+E) log V) med heap, men den fungerer ikke med negative kantvekter"]], "g8": [["hvordan virker Bellman-Ford", "Den slapper alle kanter V-1 ganger, og en ekstra runde avslører negative sykler"], ["hva er kjøretiden til Bellman-Ford", "O(V*E), tregere enn Dijkstra, men den tåler negative vekter"]], "g9": [["hva er A*-algoritmen", "En forbedring av Dijkstra som bruker en heuristikk h(n) for estimert avstand til målet og prioriterer g(n)+h(n)"], ["hva krever A* av heuristikken", "At den aldri overestimerer den virkelige avstanden til målet, for at svaret skal bli optimalt"]], "g10": [["hva er ALT-algoritmen", "A* med landemerker og trekantulikhet, der avstander til og fra utvalgte landemerker forhåndsberegnes"], ["hvordan gir landemerker en heuristikk", "Trekantulikheten gir en nedre grense for avstanden til målet ut fra forhåndsberegnede avstander til landemerket"]], "g11": [["hva er et minimalt spenntre", "En delmengde av kantene som kobler alle nodene i en urettet graf uten sykler og med minst mulig total vekt"], ["hvor mange kanter har et spenntre", "V - 1 kanter for en graf med V noder"]], "g12": [["hvordan virker Prims algoritme", "Den vokser ett tre fra en startnode og legger alltid til den billigste kanten ut av treet, med prioritetskø"], ["hva er kjøretiden til Prims algoritme", "O(E log V) med binær heap"]], "g13": [["hvordan virker Kruskals algoritme", "Den sorterer kantene etter vekt og tar dem i rekkefølge så lenge de ikke danner en sykel"], ["hva er kjøretiden til Kruskals algoritme", "O(E log E), dominert av sorteringen, med Union-Find for sykeltesten"]], "g14": [["hva er Union-Find", "En datastruktur for disjunkte mengder med operasjonene find (hvilken mengde) og union (slå sammen)"], ["hvilke optimaliseringer brukes i Union-Find", "Stikomprimering og union etter rang eller størrelse, som gir nesten konstant tid per operasjon"]], "g15": [["hva er maksimal flyt", "Den største mengden flyt som kan sendes fra en kilde til et sluk uten å bryte kapasitetene"], ["hva er en residualgraf", "En graf som viser gjenværende kapasitet på kantene, med bakoverkanter som lar oss angre flyt"]], "g16": [["hva er Ford-Fulkerson-metoden", "Finn en flytøkende vei i residualgrafen, send så mye flyt som flaskehalsen tillater, og gjenta til ingen vei finnes"], ["hva er Edmonds-Karp", "Ford-Fulkerson der flytøkende vei velges med bredde-først søk, som gir kjøretid O(V*E^2)"]], "a1": [["hva er del og hersk", "Å dele problemet i mindre delproblemer, løse dem rekursivt og kombinere løsningene"], ["hvilke algoritmer bruker del og hersk", "Quicksort, flettesortering og binærsøk"]], "a2": [["hva er dynamisk programmering", "Å løse hvert delproblem bare én gang og lagre svaret, slik at overlappende delproblemer ikke regnes ut på nytt"], ["hva er forskjellen på memoisering og tabellfylling", "Memoisering er rekursjon ovenfra som lagrer svar. Tabellfylling regner delproblemene nedenfra og opp i en tabell"]], "a3": [["hva er optimal delstruktur", "At en optimal løsning på problemet er bygd opp av optimale løsninger på delproblemene"], ["hva er overlappende delproblemer", "At de samme delproblemene må løses mange ganger, noe dynamisk programmering utnytter"]], "a4": [["nevn klassiske eksempler på dynamisk programmering", "Fibonacci-tall, ryggsekkproblemet, lengste felles delsekvens og korteste vei i en DAG"], ["hvordan løses ryggsekkproblemet med dynamisk programmering", "En tabell over best verdi for de første i gjenstandene og kapasitet w, med kjøretid O(n*W)"]], "a5": [["hva er en grådig algoritme", "En som alltid velger det som ser best ut akkurat nå, uten å angre senere"], ["når gir en grådig algoritme optimalt svar", "Når problemet har grådig valg-egenskap og optimal delstruktur, som for Dijkstra, Prim, Kruskal og Huffman"]], "a6": [["hva er Huffman-koding", "En prefikskode der hyppige tegn får korte bitkoder og sjeldne får lange, bygd grådig ut fra frekvensene"], ["hvordan bygges Huffman-treet", "Slå gjentatte ganger sammen de to nodene med lavest frekvens til én rot gjenstår, med en prioritetskø"]], "a7": [["hva er aritmetisk koding", "Den koder hele meldingen som ett tall mellom 0 og 1 ved å dele intervallet etter tegnenes sannsynligheter"], ["hva er fordelen med aritmetisk koding over Huffman", "Den kan bruke brøkdeler av en bit per tegn og komprimerer derfor nærmere entropigrensen"]], "t1": [["hva er naivt tekstsøk", "Å sammenligne mønsteret mot teksten på hver posisjon, med kjøretid O(n*m) i verste tilfelle"]], "t2": [["hvordan virker Boyer-Moore", "Den sammenligner mønsteret bakfra og hopper framover ved hjelp av en tabell over dårlige tegn"], ["hva er kjøretiden til Boyer-Moore", "Ofte sublineær i praksis, siden den kan hoppe over deler av teksten, men O(n*m) i verste tilfelle"]], "t3": [["hva er datakompresjon", "Å representere data med færre biter ved å utnytte redundans"], ["hva er forskjellen på tapsfri og tapsbehandlet kompresjon", "Tapsfri gir nøyaktig original ved dekoding, tapsbehandlet kaster bort informasjon for mindre størrelse"]], "t4": [["hva er run-length-koding", "Å erstatte sekvenser av like tegn med tegnet og antall repetisjoner"], ["når passer run-length-koding", "Når dataene har lange sekvenser med like verdier, for eksempel enkle bilder"]], "t5": [["hvordan virker Lempel-Ziv-kompresjon", "Den erstatter gjentatte strenger med en peker tilbake til en tidligere forekomst, som offset og lengde"], ["hva er et glidende vindu i LZ77", "Det området av nylig sett tekst som pekerne kan referere til"]], "t6": [["hvordan virker LZW", "Den bygger en ordbok med strenger underveis og sender ordbokindekser, og dekoderen bygger samme ordbok"], ["hvor brukes LZW", "Blant annet i GIF-formatet"]], "t7": [["hva er Deflate", "En kombinasjon av LZ77 og Huffman-koding"], ["hvor brukes Deflate", "I zip, gzip og PNG"]], "t8": [["hva er Burrows-Wheeler-transformasjonen", "Den sorterer alle rotasjoner av teksten og tar siste kolonne, som samler like tegn"], ["hvordan brukes Burrows-Wheeler i kompresjon", "Transformasjonen gir lange sekvenser av like tegn som komprimeres godt med run-length og Huffman, og den kan reverseres"]], "t9": [["hva er kompleksitetsklassene P og NP", "P er problemer som kan løses i polynomisk tid. NP er problemer der en løsning kan verifiseres i polynomisk tid"], ["hvorfor er spørsmålet P mot NP viktig", "Ingen vet om P = NP, og hvis det er sant kan alle problemer i NP løses effektivt"]], "t10": [["hva er et NP-komplett problem", "Et problem i NP som alle andre problemer i NP kan reduseres til i polynomisk tid"], ["nevn kjente NP-komplette problemer", "SAT, handelsreisende (beslutningsversjon), hamiltonsk sykel, klikk og delsum"]], "t11": [["hva er halting-problemet", "Å avgjøre om et gitt program stopper eller kjører evig på en gitt input"], ["hvorfor er halting-problemet uløselig", "Hvis det fantes en løsning kunne den brukes mot seg selv i et program som motsier den, og det gir en selvmotsigelse"]], "t12": [["hva er en reduksjon", "Å gjøre om et problem A til et problem B, slik at en løsning på B gir en løsning på A"], ["hvordan brukes reduksjoner", "Til å vise at et problem er NP-komplett eller uløselig ved å redusere et kjent vanskelig problem til det"]]};</script>
+<script>
+const H=["Del 1 Kompleksitet og rekursjon","Del 2 Sortering og søking","Del 3 Datastrukturer","Del 4 Grafer","Del 5 Algoritmedesign","Del 6 Tekst, kompresjon og teori"];
+const S=`k1|Algoritme og kjøretid|Algoritme = presis oppskrift. Kjøretid = antall operasjoner som funksjon av inputstørrelsen n.
+k2|Asymptotisk notasjon|O (øvre), Ω (nedre) og Θ (stram) vekstrate. Konstanter og lavere ledd ignoreres.
+k3|Vanlige vekstrater|O(1), log n, n, n log n, n², n³, 2ⁿ, n!. Hvor raskt hver vokser.
+k4|Beste, verste og gjennomsnittlig tilfelle|Samme algoritme kan ha ulik kjøretid avhengig av input.
+k5|Analyse av løkker|Nøstede løkker multipliseres, etterfølgende legges sammen. Hold parametere adskilt.
+k6|Rekursjon|Metode som kaller seg selv på et mindre problem. Basistilfelle og kallstakk.
+k7|Rekurrensligninger|T(n) uttrykt ved mindre input, for eksempel T(n) = 2T(n/2) + n.
+k8|Mestermetoden|T(n) = aT(n/b) + f(n): sammenlign f(n) med n^(log_b a).
+s1|Sorteringsproblemet|Ordne elementer etter nøkkel. Stabil og in-place som egenskaper.
+s2|Innsettingssortering|O(n²), men O(n) på nesten sortert input. Stabil og in-place.
+s3|Utvalgssortering|Finn minste og bytt. Alltid O(n²) sammenligninger, men få bytter.
+s4|Quicksort|Pivot og deling. O(n log n) i snitt, O(n²) i verste tilfelle.
+s5|Pivotvalg og dual pivot|Tilfeldig eller median av tre. Dual pivot deler i tre deler med to pivoter.
+s6|Flettesortering|Del, sorter, flett. Alltid O(n log n) og stabil, men O(n) ekstra plass.
+s7|Heapsort|Bygg heap og plukk ut roten. O(n log n) alltid og in-place.
+s8|Nedre grense for sortering|Sammenligningssortering krever Ω(n log n) sammenligninger.
+s9|Tellesortering|Teller forekomster. O(n + k), stabil og ikke sammenligningsbasert.
+s10|Radix-sortering|Siffer for siffer med stabil sortering. O(d(n + k)).
+s11|Binærsøk|Halver søkeområdet i en sortert tabell. O(log n).
+d1|Abstrakt datatype|Operasjoner (grensesnitt) skilt fra implementasjon.
+d2|Lenket liste|Noder med pekere. O(1) først, O(n) oppslag.
+d3|Stakk og kø|Stakk er LIFO, kø er FIFO. O(1) per operasjon.
+d4|Trær og terminologi|Rot, barn, blad, dybde og høyde. Binære trær.
+d5|Traversering av trær|Preorden, inorden, postorden og nivåorden.
+d6|Binære søketrær|Venstre er mindre, høyre er større. Søk i O(høyde).
+d7|AVL-trær|Balansert søketre med høydeforskjell høyst 1. Rotasjoner gir O(log n).
+d8|Heap|Komplett binærtre i tabell. Forelder ≤ barn (min-heap).
+d9|Prioritetskø|Raskt tilgang til minste. Heap gir O(log n).
+d10|Bit-operasjoner|AND, OR, XOR og skift. Brukes i hashing og maskering.
+d11|Hashtabell|Nøkkel til indeks via hashfunksjon. Forventet O(1) oppslag.
+d12|Hashfunksjoner|Gjør nøkler til tall. Jevn fordeling, for eksempel mod primtall.
+d13|Kollisjonshåndtering|Lenking eller åpen adressering (lineær og kvadratisk prøving).
+d14|Dobbel hashing|Skrittlengde fra en andre hashfunksjon h2.
+d15|Lastfaktor og rehashing|α = n/m. Høy α gir kollisjoner, så utvid og rehash.
+g1|Grafer og representasjon|Noder og kanter. Nabomatrise mot naboliste.
+g2|Dybde-først søk|Gå dypt, så tilbake. O(V + E).
+g3|Bredde-først søk|Nivå for nivå med kø. Korteste vei i antall kanter.
+g4|Topologisk sortering|Rekkefølge der alle kanter går framover. Bare for DAG.
+g5|Sterkt sammenhengende komponenter|Maksimale mengder der alle når hverandre. To DFS-runder.
+g6|Korteste vei-problemet|Minst total vekt fra start til mål. Ulike algoritmer for ulike vilkår.
+g7|Dijkstras algoritme|Grådig med prioritetskø. Bare ikke-negative vekter.
+g8|Bellman-Ford|Slapper alle kanter V−1 ganger. Tåler negative vekter. O(V·E).
+g9|A*|Dijkstra med heuristikk mot målet. Prioriterer g + h.
+g10|ALT-algoritmen|A* med landemerker og trekantulikhet.
+g11|Minimalt spenntre|Kobler alle noder med minst total vekt. V−1 kanter.
+g12|Prims algoritme|Vokser ett tre med billigste kant ut. Prioritetskø.
+g13|Kruskals algoritme|Sorter kantene og ta de som ikke lager sykel. Union-Find.
+g14|Union-Find|Disjunkte mengder med find og union. Stikomprimering og rang.
+g15|Maksimal flyt|Mest mulig flyt fra kilde til sluk. Kapasitet og residualgraf.
+g16|Ford-Fulkerson og Edmonds-Karp|Flytøkende veier. Edmonds-Karp bruker BFS: O(V·E²).
+a1|Del og hersk|Del, løs rekursivt, kombiner. Quicksort, flettesortering, binærsøk.
+a2|Dynamisk programmering|Løs delproblemer én gang og lagre svaret.
+a3|Optimal delstruktur|Optimal løsning bygd av optimale delløsninger.
+a4|Eksempler på DP|Fibonacci, ryggsekk, LCS og korteste vei i DAG.
+a5|Grådige algoritmer|Velg alltid det lokalt beste. Krever grådig valg-egenskap.
+a6|Huffman-koding|Grådig prefikskode fra frekvenser. Korte koder til hyppige tegn.
+a7|Aritmetisk koding|Hele meldingen som ett tall i [0, 1). Nær entropigrensen.
+t1|Naivt tekstsøk|Prøv hver posisjon. O(n·m) i verste tilfelle.
+t2|Boyer-Moore|Sammenligner bakfra og hopper med tabell. Ofte sublineær.
+t3|Datakompresjon|Færre biter ved å utnytte redundans. Tapsfri mot tapsbehandlet.
+t4|Run-length-koding|Erstatter repetisjoner med tegn og antall.
+t5|Lempel-Ziv (LZ)|Peker tilbake til tidligere tekst (offset, lengde).
+t6|Lempel-Ziv-Welch (LZW)|Bygger ordbok underveis og sender indekser.
+t7|Deflate|LZ77 pluss Huffman. Brukt i zip, gzip og PNG.
+t8|Burrows-Wheeler-transformasjonen|Sorterte rotasjoner, siste kolonne. Samler like tegn. Reversibel.
+t9|Kompleksitetsklasser P og NP|P: løses i polynomisk tid. NP: kan verifiseres i polynomisk tid.
+t10|NP-komplette problemer|De vanskeligste i NP. SAT, handelsreisende og hamiltonsk sykel.
+t11|Halting-problemet|Umulig å avgjøre generelt om et program stopper.
+t12|Reduksjon|Gjør problem A om til B. Brukes i NP-kompletthet og uløselighet.`;
+const K=`k1|k2|tid uttrykkes med notasjon
+k2|k3|rangering av vekstrater
+k4|s4|quicksort: snitt mot verste
+k5|k2|fra løkker til O
+k6|k7|rekursjon gir rekurrens
+k7|k8|løses med mestermetoden
+k8|s6|flettesortering: T(n) = 2T(n/2) + n
+k8|a1|rekurrensen til del og hersk
+k6|a1|rekursivt designprinsipp
+k6|g2|DFS er rekursiv
+k6|d5|rekursiv traversering
+k3|s8|n log n som nedre grense
+k3|t9|polynomisk mot eksponentiell tid
+a1|s4|quicksort
+a1|s6|flettesortering
+a1|s11|binærsøk
+s11|d6|søk halverer i tre og tabell
+s7|d8|heapsort bygger på heap
+s2|s4|innsetting for små delproblemer
+s8|s9|tellesortering omgår grensen
+s9|s10|radix bruker tellesortering
+s4|s5|pivot og dual pivot
+d8|d9|heap implementerer prioritetskø
+d9|g7|Dijkstra bruker prioritetskø
+d9|g12|Prim bruker prioritetskø
+d9|a6|Huffman bruker prioritetskø
+d4|d8|heap er komplett binærtre
+d4|d6|binære søketrær
+d6|d7|AVL balanserer
+d5|d6|inorden gir sortert rekkefølge
+d2|d3|liste bak stakk og kø
+d2|d13|lenking i hashtabell
+d3|g3|kø i BFS
+d3|g2|stakk i DFS
+d10|d12|bit-operasjoner i hashing
+d11|d12|hashfunksjon
+d11|d13|kollisjoner
+d13|d14|dobbel hashing
+d11|d15|lastfaktor
+d1|d3|datatyper
+g1|g2|søk i grafer
+g1|g3|søk i grafer
+g2|g4|DFS gir topologisk rekkefølge
+g2|g5|DFS i komponentalgoritmen
+g3|g6|BFS gir korteste vei uten vekter
+g6|g7|ikke-negative vekter
+g6|g8|negative vekter
+g7|g9|A* utvider Dijkstra
+g9|g10|ALT gir heuristikk
+g7|g12|samme grådige struktur
+g11|g12|spenntre
+g11|g13|spenntre
+g13|g14|Union-Find for sykeltest
+g15|g16|metode og implementasjon
+g16|g3|Edmonds-Karp bruker BFS
+a2|a3|forutsetning
+a3|a5|forutsetning
+a2|a4|eksempler
+a2|g6|DP i korteste vei
+a5|a4|alternativ til DP
+a5|g7|Dijkstra er grådig
+a5|g12|Prim er grådig
+a5|g13|Kruskal er grådig
+a5|a6|Huffman er grådig
+a6|a7|alternative kodinger
+a6|t3|kompresjon
+a7|t3|kompresjon
+a6|t7|Huffman i Deflate
+t1|t2|forbedring av naivt søk
+t3|t4|enkel kompresjon
+t3|t5|ordbokbasert kompresjon
+t5|t6|LZW er variant av LZ
+t5|t7|LZ77 i Deflate
+t8|t3|forbedrer kompresjon
+t9|t10|de vanskeligste i NP
+t10|t12|NP-kompletthet via reduksjon
+t11|t12|uløselighet via reduksjon
+t9|t11|grense for hva som kan løses
+a4|t10|ryggsekk og NP`;
+const N={},L=[];
+S.split("\n").forEach(r=>{const[a,b,c]=r.split("|");N[a]={id:a,nm:b,ds:c,h:"ksdgat".indexOf(a[0]),x:0,y:0};L.push(N[a])});
+const nb={};K.split("\n").forEach(r=>{const[a,b,l]=r.split("|");(nb[a]=nb[a]||[]).push([b,l]);(nb[b]=nb[b]||[]).push([a,l])});
+const lines=s=>{const o=[];let c="";s.split(" ").forEach(w=>{if((c+" "+w).trim().length>17&&c){o.push(c);c=w}else c=(c+" "+w).trim()});o.push(c);return o};
+const hubs=[];let ang=-90;
+"ksdgat".split("").forEach((c,i)=>{const g=L.filter(n=>n.id[0]==c),sec=360*g.length/L.length,mid=(ang+sec/2)*Math.PI/180;
+ const hb={id:"h"+i,nm:H[i],hub:1,h:i,x:220*Math.cos(mid),y:220*Math.sin(mid),g};hubs.push(hb);N[hb.id]=hb;
+ g.forEach((n,k)=>{const a=(ang+sec*.05+(k+.5)*sec*.9/g.length)*Math.PI/180,r=440+(k%4)*95;n.x=r*Math.cos(a);n.y=r*Math.sin(a)});ang+=sec});
+let h="";
+L.forEach(n=>{const b=hubs[n.h];h+=`<line class="t" data-a="${b.id}" data-b="${n.id}" x1="${b.x}" y1="${b.y}" x2="${n.x}" y2="${n.y}"/>`});
+const ids=[];
+K.split("\n").forEach(r=>{const[a,b,l]=r.split("|"),A=N[a],B=N[b],cx=(A.x+B.x)*.15,cy=(A.y+B.y)*.15;
+ h+=`<path class="x" data-a="${a}" data-b="${b}" d="M${A.x},${A.y}Q${cx},${cy} ${B.x},${B.y}"/>`;
+ ids.push(`<text class="lb" data-a="${a}" data-b="${b}" x="${.25*A.x+.5*cx+.25*B.x}" y="${.25*A.y+.5*cy+.25*B.y}">${l}</text>`)});
+const all=[...hubs,...L];
+all.forEach(n=>{const ls=lines(n.nm),w=Math.max(...ls.map(s=>s.length))*(n.hub?8:6.3)+18,hh=ls.length*14+(n.hub?14:10);n.w=w;
+ h+=`<g class="n${n.hub?" hub":""}" data-id="${n.id}" style="--cc:var(--c${n.h})" transform="translate(${n.x},${n.y})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="9"/>${ls.map((s,i)=>`<text y="${(i-(ls.length-1)/2)*14+4}">${s}</text>`).join("")}</g>`});
+h+=ids.join("");
+const g=document.getElementById("g"),V=1660;
+g.setAttribute("viewBox",`${-V/2} ${-V/2} ${V} ${V}`);g.innerHTML=h;
+const P=document.getElementById("p");
+let sel=null,done=new Set;
+try{done=new Set(JSON.parse(localStorage.getItem("kt-algdat")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("kt-algdat",JSON.stringify([...done]))}catch(e){}};
+const rel=id=>N[id].hub?N[id].g.map(n=>[n.id,"hører til delen"]):[...(nb[id]||[]),...(N[id].hub?[]:[[hubs[N[id].h].id,"del"]])];
+function tog(i){if(!i||N[i].hub)return;done.has(i)?done.delete(i):done.add(i);save();info();paint()}
+function paint(){
+ const R=sel?new Set(rel(sel).map(x=>x[0])):new Set();
+ g.querySelectorAll(".n").forEach(e=>{const i=e.dataset.id;e.setAttribute("class","n"+(N[i].hub?" hub":"")+(sel?(i==sel?" me":R.has(i)?" nb":" dim"):"")+(done.has(i)?" done":""))});
+ g.querySelectorAll(".t,.x,.lb").forEach(e=>{const a=e.dataset.a,b=e.dataset.b,on=sel&&(a==sel||b==sel),c=e.classList.contains("lb")?"lb":e.classList.contains("x")?"x":"t";
+  e.setAttribute("class",c+(sel?(on?(c=="lb"?" on":" hl"):(c=="lb"?"":" dim")):""))})}
+function info(){
+ if(!sel){P.innerHTML=`<div class="r"><div><div class="tt">Ingen begrep valgt</div>Trykk på et begrep for å se forklaring og sammenhenger.</div><span style="display:flex;gap:6px"><button id="pb">Øv på begreper</button><button id="fb">Flashcards</button><button id="df">Definisjoner</button></span></div>`;return}
+ const n=N[sel],bt=a=>a.map(([i,l])=>`<button data-id="${i}">${N[i].nm}${l?` · <i>${l}</i>`:""}</button>`).join("")||"<i>ingen</i>";
+ if(n.hub){P.innerHTML=`<div class="tt" style="color:var(--c${n.h})">${n.nm}</div><div>${bt(n.g.map(x=>[x.id,""]))}</div>`;return}
+ P.innerHTML=`<div class="r"><div class="tt" style="color:var(--c${n.h})">${H[n.h]}: ${n.nm}</div><label><input type="checkbox" id="ck" ${done.has(sel)?"checked":""}> Gjennomført</label></div><div>${n.ds}</div><div style="margin-top:4px">Henger sammen med: ${bt(nb[sel]||[])}</div>`}
+document.addEventListener("click",e=>{
+ if(e.target.closest("#zb,#pr,#pb,#fc,#fb,#dp,#df")||(e.target.closest("#p")&&!e.target.closest("button")))return;
+ const t=e.target.closest("[data-id]");sel=t?t.dataset.id:null;info();paint()});
+P.addEventListener("change",e=>{if(e.target.id=="ck")tog(sel)});
+const wr=document.querySelector(".w");let z=1;const z0=Math.min(1,(wr.clientWidth-16)/V);
+function zoom(nz){nz=Math.min(2.5,Math.max(.2,nz));const top=g.getBoundingClientRect().top+scrollY,cx=(wr.scrollLeft+wr.clientWidth/2)/z,cy=(scrollY+innerHeight/2-top)/z;z=nz;g.setAttribute("width",V*z);g.setAttribute("height",V*z);wr.scrollLeft=cx*z-wr.clientWidth/2;scrollTo(scrollX,top+cy*z-innerHeight/2)}
+document.getElementById("zb").addEventListener("click",e=>{const k=e.target.dataset.z;if(k=="in")zoom(z*1.25);if(k=="out")zoom(z/1.25);if(k=="reset")zoom(z0);if(k=="fit")zoom(Math.min(1.5,(wr.clientWidth-16)/V))});
+wr.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoom(z*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
+document.addEventListener("keydown",e=>{if(e.code!="Space"||!sel)return;if(e.target.closest&&e.target.closest("button,input"))return;e.preventDefault();tog(sel)});
+
+const pr=document.getElementById("pr"),ti=document.getElementById("ti"),tw=document.getElementById("tw"),cr=document.getElementById("cr"),ta=document.getElementById("ta"),sgEl=document.getElementById("seg");
+sgEl.innerHTML=H.map((n,i)=>`<div class="sg" style="--cc:var(--c${i})"><span class="lg">${n}</span><span class="sh">${(n.match(/^Del \d/)||["Komp."])[0]}</span></div>`).join("");
+const Q=[];Object.keys(QA).forEach(id=>QA[id].forEach(([q,a])=>Q.push({id,h:"ksdgat".indexOf(id[0]),q,a,T:a.split(" ")})));
+let deck=[],cur=null,lock=false,prevH=-1,tm=0,hist=[],hp=-1,shuf=true,hid=false,rev=false;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const same=(t,w)=>t.length==w.length&&[...w].every((c,k)=>c==t[k]);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextQ(){
+ if(hp<hist.length-1){hp++;showQ(hist[hp]);return}
+ let i;
+ if(shuf){if(!deck.length)deck=shuffle(Q.map((_,j)=>j));let k=deck.length-1;for(let j=deck.length-1;j>=0;j--)if(Q[deck[j]].h!=prevH){k=j;break}i=deck.splice(k,1)[0]}
+ else i=hp<0?0:(hist[hp]+1)%Q.length;
+ hist.push(i);hp=hist.length-1;showQ(i)}
+function prevQ(){clearTimeout(tm);if(hp>0){hp--;showQ(hist[hp])}ti.focus()}
+function showQ(i){
+ cur=Q[i];prevH=cur.h;lock=false;rev=false;ti.value="";ta.classList.toggle("hide",hid);
+ pr.style.setProperty("--cc","var(--c"+cur.h+")");
+ [...sgEl.children].forEach((e,i)=>e.classList.toggle("on",i==cur.h));
+ document.getElementById("tp").textContent=N[cur.id].nm;
+ const qa=document.getElementById("qq");qa.textContent="";const al=document.createElement("a");al.href="https://www.google.com/search?q="+encodeURIComponent(cur.q);al.target="_blank";al.rel="noopener noreferrer";al.title="Søk på Google i ny fane";al.textContent=cur.q.charAt(0).toUpperCase()+cur.q.slice(1)+(/[?.!]$/.test(cur.q)?"":"?");qa.appendChild(al);
+ draw()}
+function norm(v){
+ let w=v.replace(/\s+/g," ").replace(/^ /,"").split(" ");
+ if(w.length>cur.T.length)w=w.slice(0,cur.T.length);
+ w=w.map((x,i)=>x.slice(0,cur.T[i].length+10));
+ return w.join(" ")}
+function draw(){
+ const W=ti.value.split(" "),ci=W.length-1;let h="";
+ cur.T.forEach((tw_,i)=>{const tv=W[i],n=Math.max(tw_.length,tv?tv.length:0),bad=tv!==undefined&&i<ci&&!same(tv,tw_);
+  h+=`<span class="w${bad?" bd":""}">`;
+  for(let k=0;k<n;k++){const ch=k<tw_.length?(tv!==undefined&&k<tv.length?tv[k]:tw_[k]):tv[k],c=k>=tw_.length?"x":(tv===undefined||k>=tv.length)?"":tv[k]==tw_[k]?"c":"e";h+=`<i${c?` class="${c}"`:""}>${esc(ch)}</i>`}
+  h+="</span>"+(i<cur.T.length-1?" ":"")});
+ tw.innerHTML=h;caret()}
+function caret(){
+ const W=ti.value.split(" "),ci=W.length-1,ws=tw.children[ci];
+ if(!ws){cr.classList.add("off");return}
+ const ls=ws.children,k=W[ci].length,base=ta.getBoundingClientRect();let r,left;
+ if(k<ls.length){r=ls[k].getBoundingClientRect();left=r.left}else{r=ls[ls.length-1].getBoundingClientRect();left=r.right}
+ cr.classList.toggle("off",document.activeElement!==ti);
+ cr.style.left=(left-base.left-1)+"px";cr.style.top=(r.top-base.top)+"px";cr.style.height=r.height+"px";
+ cr.style.animation="none";void cr.offsetWidth;cr.style.animation=""}
+function fin(){const W=ti.value.split(" ");return W.length==cur.T.length&&W.every((x,i)=>same(x,cur.T[i]))}
+ti.addEventListener("input",()=>{
+ if(lock){ti.value=cur.T.join(" ");return}
+ const v=norm(ti.value);if(v!=ti.value)ti.value=v;draw();
+ if(fin()){lock=true;tm=setTimeout(nextQ,450)}});
+ti.addEventListener("keydown",e=>{
+ if(e.key=="Enter"&&hid&&!rev){rev=true;ta.classList.remove("hide")}
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","Enter"].includes(e.key))e.preventDefault()});
+["paste","drop","cut"].forEach(t=>ti.addEventListener(t,e=>e.preventDefault()));
+["select","click","focus"].forEach(t=>ti.addEventListener(t,()=>{const n=ti.value.length;ti.setSelectionRange(n,n);caret()}));
+ti.addEventListener("blur",()=>cr.classList.add("off"));
+function openPr(){pr.classList.add("on");document.body.style.overflow="hidden";deck=[];hist=[];hp=-1;prevH=-1;nextQ();ti.focus()}
+function closePr(){pr.classList.remove("on");document.body.style.overflow="";clearTimeout(tm);lock=true}
+function skip(){clearTimeout(tm);nextQ();ti.focus()}
+document.getElementById("px").addEventListener("click",closePr);
+document.getElementById("sk").addEventListener("click",skip);
+document.getElementById("bk").addEventListener("click",prevQ);
+const sf=document.getElementById("sf"),hd=document.getElementById("hd");
+sf.addEventListener("click",()=>{shuf=!shuf;sf.classList.toggle("on",shuf);sf.setAttribute("aria-pressed",shuf);ti.focus()});
+hd.addEventListener("click",()=>{hid=!hid;hd.classList.toggle("on",hid);hd.setAttribute("aria-pressed",hid);ta.classList.toggle("hide",hid&&!rev);ti.focus()});
+pr.addEventListener("mousedown",e=>{if(!e.target.closest("button,a")){e.preventDefault();ti.focus()}});
+document.addEventListener("keydown",e=>{
+ if(!pr.classList.contains("on"))return;
+ if(e.key=="Escape"){closePr();return}
+ if(e.key=="Tab"){e.preventDefault();e.shiftKey?prevQ():skip();return}
+ if(document.activeElement!==ti&&!e.target.closest("button"))ti.focus()});
+addEventListener("resize",()=>{if(pr.classList.contains("on"))caret()});
+P.addEventListener("click",e=>{if(e.target.closest("#pb"))openPr()});
+zoom(z0);info();paint();
+</script><script>const ISQ=[];
+(()=>{const fc=document.getElementById("fc"),$=i=>document.getElementById(i),SZ=[0,0,16,14,12.5,11,10,9,8.5],MX=[0,0,420,280,190,140,105,85,70];
+const IS=ISQ.map(([id,q,a])=>({id,h:"ksdgat".indexOf(id[0]),q,a}));
+let n=4,xc=1,only=false,cats=[1,1,1,1,1,1],dk=[],fq=null,left=0,st="idle",pv=-1,ok=0,tot=0,cards=[],tk=0;
+const tr=a=>{const m=MX[n];return a.length>m?a.slice(0,m-1).trimEnd()+"…":a},all=()=>Q.concat(IS);
+const seg=$("fseg");seg.innerHTML=H.map((t,i)=>`<div class="sg sel" data-i="${i}" style="--cc:var(--c${i})"><span class="lg">${t}</span><span class="sh">${(t.match(/^Del \d/)||["Komp."])[0]}</span></div>`).join("");
+function nextF(){tk++;const pool=(only?IS:all()).filter(e=>cats[e.h]),g=$("fgrid");
+ $("fqq").classList.remove("gone");
+ if(!pool.length){g.innerHTML="";$("fqq").textContent="Ingen begreper i utvalget. Slå på flere deler.";$("ftp").textContent="";st="idle";return}
+ if(!dk.length)dk=shuffle(pool.map((_,i)=>i));
+ let k=dk.length-1;for(let j=k;j>=0;j--)if(pool[dk[j]].h!=pv){k=j;break}
+ fq=pool[dk.splice(k,1)[0]];pv=fq.h;left=xc+1;st="play";
+ const need=n*n-1,seen=new Set([tr(fq.a)]),ds=[];
+ const add=src=>{for(const e of shuffle(src.slice())){if(ds.length>=need)break;if(e.q==fq.q||e.a==fq.a)continue;const t=tr(e.a);if(seen.has(t))continue;seen.add(t);ds.push(e)}};
+ add(only?IS:all());if(ds.length<need)add(all());
+ cards=shuffle([{a:fq.a,ok:1},...ds.map(e=>({a:e.a,ok:0}))]);
+ fc.style.setProperty("--cc","var(--c"+fq.h+")");
+ [...seg.children].forEach((e,i)=>{e.classList.toggle("sel",!!cats[i]);e.classList.toggle("on",i==fq.h)});
+ $("ftp").textContent=N[fq.id].nm;
+ const qa=$("fqq");qa.textContent="";const al=document.createElement("a");al.href="https://www.google.com/search?q="+encodeURIComponent(fq.q);al.target="_blank";al.rel="noopener noreferrer";al.title="Søk på Google i ny fane";al.textContent=fq.q.charAt(0).toUpperCase()+fq.q.slice(1)+(/[?.!]$/.test(fq.q)?"":"?");qa.appendChild(al);
+ g.style.gridTemplateColumns=g.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;g.style.fontSize=SZ[n]+"px";g.style.animation="none";void g.offsetWidth;g.style.animation="";
+ g.innerHTML=cards.map((c,i)=>`<div class="fcd" data-i="${i}" title="${esc(c.a).replace(/"/g,"&quot;")}"><span>${esc(tr(c.a))}</span></div>`).join("");fit();info2()}
+function fit(){let mn=34;const cs_=[...$("fgrid").children];cs_.forEach(c=>{const s=c.firstChild,cs=getComputedStyle(c),W=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),T=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);let lo=5,hi=Math.min(34,T);while(hi-lo>.5){const m=(lo+hi)/2;c.style.fontSize=m+"px";if(s.offsetHeight<=T&&s.scrollWidth<=W)lo=m;else hi=m}mn=Math.min(mn,lo)});cs_.forEach(c=>c.style.fontSize=mn+"px")}
+addEventListener("resize",()=>{if(fc.classList.contains("on"))fit()});
+function info2(){$("fn").textContent=n+"×"+n;$("fs").textContent=`Forsøk igjen: ${left} · Riktig ${ok}/${tot}`;
+ [...document.querySelectorAll("#fctl [data-x]")].forEach(b=>b.classList.toggle("on",+b.dataset.x==xc));$("fo").classList.toggle("on",only)}
+function nextLater(){const t=tk;setTimeout(()=>{if(t==tk&&fc.classList.contains("on"))nextF()},220)}
+$("fgrid").addEventListener("click",e=>{const c=e.target.closest(".fcd");if(!c||st!="play"||c.classList.contains("bad"))return;e.stopPropagation();
+ const d=cards[c.dataset.i];
+ if(d.ok){st="busy";ok++;tot++;c.classList.add("good");info2();setTimeout(()=>c.classList.add("gone"),90);nextLater();return}
+ c.classList.add("bad");left--;info2();
+ if(left<=0){st="busy";tot++;info2();[...$("fgrid").children].forEach(x=>{if(cards[x.dataset.i].ok)x.classList.add("good");else if(!x.classList.contains("bad"))x.classList.add("fade")});setTimeout(()=>{if(st=="busy")st="wait"},150)}});
+function cont(){if(st!="wait")return;st="busy";$("fqq").classList.add("gone");const g=$("fgrid").querySelector(".good");if(g)g.classList.add("gone");nextLater()}
+fc.addEventListener("click",e=>{if(e.button==0&&!e.target.closest("button,.sg,#fctl"))cont()});
+document.addEventListener("keydown",e=>{if(!fc.classList.contains("on"))return;
+ if(e.code=="Space")e.stopImmediatePropagation();
+ if(e.key=="Escape"){closeF();return}
+ if(e.target.closest&&e.target.closest("button"))return;
+ if((e.key=="Enter"||e.code=="Space")&&!e.repeat){e.preventDefault();cont()}},true);
+seg.addEventListener("click",e=>{const s=e.target.closest(".sg");if(!s)return;const i=+s.dataset.i;if(cats[i]&&cats.filter(Boolean).length==1)return;cats[i]=cats[i]?0:1;dk=[];nextF()});
+$("fctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id=="fdn")n=Math.max(2,n-1);else if(b.id=="fup")n=Math.min(8,n+1);else if(b.dataset.x)xc=+b.dataset.x;else if(b.id=="fo"){only=!only;dk=[]}
+ b.blur();nextF()});
+function openF(){fc.classList.add("on");document.body.style.overflow="hidden";dk=[];pv=-1;ok=0;tot=0;nextF()}
+function closeF(){tk++;st="idle";fc.classList.remove("on");document.body.style.overflow=""}
+$("fx").addEventListener("click",closeF);
+P.addEventListener("click",e=>{if(e.target.closest("#fb"))openF()});
+})();</script>
+<script>(()=>{const dp=document.getElementById("dp"),$=i=>document.getElementById(i),seg=$("dseg");
+const DEF=/^hva (er|menes med|betyr) /i,NO=/forskjell|argument|innvending|styrke|svakhet|likheter|stegene|vurdering|utfordring|eksempel|ulike|hovedposisjon|begrunnelse|vanlige|sentrale|kritikk|motivasjon|konsekvens|finnes|bidra/i;
+let on=[1,1,1,1,1,1],im=1;
+const E=[];Q.forEach(e=>E.push({id:e.id,h:e.h,q:e.q,a:e.a,d:DEF.test(e.q)&&!NO.test(e.q)}));
+ISQ.forEach(([id,q,a])=>E.push({id,h:"ksdgat".indexOf(id[0]),q,a,d:1,is:q.startsWith("hvem")?"filosof":"idé"}));
+seg.innerHTML=H.map((t,i)=>`<div class="sg sel" data-i="${i}" style="--cc:var(--c${i})"><span class="lg">${t}</span><span class="sh">${(t.match(/^Del \d/)||["Komp."])[0]}</span></div>`).join("");
+function render(){const s=$("dsr").value.trim().toLowerCase();let c=0,o="";
+ [...seg.children].forEach((e,i)=>e.classList.toggle("sel",!!on[i]));
+ for(let h=0;h<6;h++){if(!on[h])continue;let sb="";
+  L.filter(n=>n.h==h).forEach(n=>{const it=E.filter(e=>e.id==n.id&&(im==0?!e.is:im==2?!!e.is:true)&&(!s||(e.q+" "+e.a).toLowerCase().includes(s)));if(!it.length)return;c+=it.length;
+   sb+=`<div class="dsb"><h3>${esc(n.nm)}</h3>${it.map(e=>`<div class="di"><div class="dq"><a href="https://www.google.com/search?q=${encodeURIComponent(e.q)}" target="_blank" rel="noopener noreferrer" title="Søk på Google i ny fane">${esc(e.q.charAt(0).toUpperCase()+e.q.slice(1))}${/[?.!]$/.test(e.q)?"":"?"}</a>${e.is?`<span class="dg">${e.is}</span>`:""}</div><div class="da">${esc(e.a)}</div></div>`).join("")}</div>`});
+  if(sb)o+=`<section class="dpt" style="--cc:var(--c${h})"><h2>${esc(H[h])}</h2>${sb}</section>`}
+ $("dls").innerHTML=o||`<p style="text-align:center;color:var(--mut);margin-top:30px">Ingen treff.</p>`;$("dct").textContent=c+" oppføringer"}
+seg.addEventListener("click",e=>{const s=e.target.closest(".sg");if(!s)return;const i=+s.dataset.i;if(on[i]&&on.filter(Boolean).length==1)return;on[i]=on[i]?0:1;render()});
+$("di2").addEventListener("click",e=>{im=(im+1)%3;e.target.textContent=im==2?"Kun idéer og filosofer":"Idéer og filosofer";e.target.classList.toggle("on",im>0);e.target.blur();render()});
+$("dsr").addEventListener("input",render);
+function openD(){dp.classList.add("on");document.body.style.overflow="hidden";dp.scrollTop=0;render()}
+function closeD(){dp.classList.remove("on");document.body.style.overflow=""}
+$("dx").addEventListener("click",closeD);
+document.addEventListener("keydown",e=>{if(!dp.classList.contains("on"))return;if(e.key=="Escape"){closeD();return}if(e.code=="Space"&&e.target.tagName!="INPUT")e.stopImmediatePropagation()},true);
+P.addEventListener("click",e=>{if(e.target.closest("#df"))openD()});
+})();</script>
+</body></html>
