@@ -1,15 +1,15 @@
-# IDATT2101 – Algoritmer og datastrukturer
-## Sammenhengende eksamensnotater – fra grunnbegrep til avanserte algoritmer
+# IDATT2101 - Algoritmer og datastrukturer
+## Sammenhengende eksamensnotater - fra grunnbegrep til avanserte algoritmer
 
 **Mål:** A-nivå. Du skal kunne forklare hva en algoritme gjør, utføre den for hånd, begrunne hvorfor den virker, analysere ressursbruk og vite når den passer.
 
 **Rekkefølge:** Stoffet er ordnet slik at hvert nytt begrep bygger på begreper som allerede er forklart. Ikke hopp over definisjonene første gang du leser.
 
-**Pensumgrunnlag:** Emneinnholdet for IDATT2101 (ukene 34–47), ditt algdat-tankekart, eksamensoppgavene fra 2024/2025 og det todelte hjelpearket. Bit-operasjoner er tatt med som støtteferdighet: emneinnholdet sier at de ikke er pensum i seg selv, men at de forutsettes senere. B-tre er omtalt som tillegg fordi det står på hjelpearket, men ikke som et eget hovedpunkt i ukeoversikten.
+**Pensumgrunnlag:** Emneinnholdet for IDATT2101 (ukene 34-47), ditt algdat-tankekart, eksamensoppgavene fra 2024/2025 og det todelte hjelpearket. Bit-operasjoner er tatt med som støtteferdighet: emneinnholdet sier at de ikke er pensum i seg selv, men at de forutsettes senere. B-tre er omtalt som tillegg fordi det står på hjelpearket, men ikke som et eget hovedpunkt i ukeoversikten.
 
 ---
 
-# DEL 0 – SPRÅKET VI BRUKER OM ALGORITMER
+# DEL 0 - SPRÅKET VI BRUKER OM ALGORITMER
 
 ## 0.1 Algoritme, input og operasjoner
 
@@ -124,11 +124,11 @@ Sammenlign `n^k` med `n^(log_b a)`:
 
 **Eksempel:** `T(n) = 3T(n/2) + n`. Her er `a=3`, `b=2`, `k=1`. Siden `log₂3 > 1`, dominerer bladene, og svaret er `Θ(n^(log₂3))`.
 
-**Ulike delstørrelser – bonus, ikke kjernepensum:** For `T(n)=T(n/2)+T(n/4)+n` kan du ikke bruke den vanlige mestermetoden direkte. Hjelpearket ditt viser en utvidet sammenligning: beregn `S = Σ aᵢ(1/bᵢ)^k`. For `k=1` blir `S=1/2+1/4=3/4<1`, så det lineære arbeidet dominerer og `T(n)=Θ(n)`. Prioriter standard mestermetode først. Løsningsforslaget fra 2024 sier uttrykkelig at den aktuelle oppgaven med ulike delstørrelser skyldtes en trykkfeil og var utenfor pensum. Ikke bruk uforholdsmessig mye tid på mer avansert teori her.
+**Ulike delstørrelser - bonus, ikke kjernepensum:** For `T(n)=T(n/2)+T(n/4)+n` kan du ikke bruke den vanlige mestermetoden direkte. Hjelpearket ditt viser en utvidet sammenligning: beregn `S = Σ aᵢ(1/bᵢ)^k`. For `k=1` blir `S=1/2+1/4=3/4<1`, så det lineære arbeidet dominerer og `T(n)=Θ(n)`. Prioriter standard mestermetode først. Løsningsforslaget fra 2024 sier uttrykkelig at den aktuelle oppgaven med ulike delstørrelser skyldtes en trykkfeil og var utenfor pensum. Ikke bruk uforholdsmessig mye tid på mer avansert teori her.
 
 ---
 
-# DEL 1 – SORTERING OG SØKING
+# DEL 1 - SORTERING OG SØKING
 
 ## 1.1 Hva er sortering?
 
@@ -271,7 +271,7 @@ Søkeområdet halveres for hvert steg, så kjøretiden er `O(log n)`. I en vanli
 
 ---
 
-# DEL 2 – GRUNNLEGGENDE DATASTRUKTURER
+# DEL 2 - GRUNNLEGGENDE DATASTRUKTURER
 
 ## 2.1 Abstrakt datatype
 
@@ -305,7 +305,7 @@ Skillet gjør at implementasjonen kan byttes uten at kode som bruker grensesnitt
 
 ## 2.3 Stakk og kø
 
-**Stakk (stack):** LIFO – *Last In, First Out*. Det siste elementet som legges inn, tas ut først.
+**Stakk (stack):** LIFO - *Last In, First Out*. Det siste elementet som legges inn, tas ut først.
 - `push`: legg på toppen.
 - `pop`: ta av toppen.
 - `peek`: se på toppen.
@@ -313,14 +313,14 @@ Skillet gjør at implementasjonen kan byttes uten at kode som bruker grensesnitt
 
 Brukes blant annet i rekursjonens kallstakk, dybde-først søk og parenteskontroll.
 
-**Kø (queue):** FIFO – *First In, First Out*. Det første elementet som legges inn, tas ut først.
+**Kø (queue):** FIFO - *First In, First Out*. Det første elementet som legges inn, tas ut først.
 - `enqueue`: legg bakerst.
 - `dequeue`: ta ut fremst.
 - Vanligvis `O(1)` per operasjon med riktig implementasjon.
 
 En **sirkulær tabell** bruker indeksene `start` og `slutt`. Etter en operasjon flyttes indeksene rundt med modulo tabellstørrelsen. Da slipper man å flytte alle elementene ved uttak fra starten.
 
-Kø brukes blant annet i bredde-først søk og Edmonds–Karp. Stakk brukes i dybde-først søk.
+Kø brukes blant annet i bredde-først søk og Edmonds-Karp. Stakk brukes i dybde-først søk.
 
 ## 2.4 Trær og begreper
 
@@ -436,7 +436,7 @@ Et tall kan representeres binært med bitene 0 og 1. Bit-operasjoner arbeider di
 
 ---
 
-# DEL 3 – HASHTABELLER
+# DEL 3 - HASHTABELLER
 
 ## 3.1 Hashing og hashtabell
 
@@ -484,7 +484,7 @@ Ved åpen adressering må `α < 1`, siden hvert element må få sin egen tabellp
 - **Kvadratisk prøving:** Prøveavstanden vokser kvadratisk, for eksempel `h₁(k)+i²` modulo `m`. Kan redusere **primær klyngedannelse**: problemet der sammenhengende opptatte plasser vokser og gjør at nye kollisjoner samler seg i samme område. Valg av tabellstørrelse og formel påvirker om alle plasser nås.
 - **Dobbel hashing:** `h(k,i) = (h₁(k)+i·h₂(k)) mod m`. Den andre hashfunksjonen bestemmer skrittlengden.
 
-## 3.5 Dobbel hashing – krav og design
+## 3.5 Dobbel hashing - krav og design
 
 For dobbel hashing må `h₂(k)`:
 1. Aldri være 0, ellers prøves samme plass om igjen.
@@ -501,7 +501,7 @@ Da ligger `h₂` mellom 1 og `p−1`. Siden `p` er primtall, er alle disse verdi
 
 ---
 
-# DEL 4 – GRAFER
+# DEL 4 - GRAFER
 
 ## 4.1 Hva er en graf?
 
@@ -596,7 +596,7 @@ Kjøretid med naboliste: `Θ(V+E)`.
 
 En graf uten rettede sykler har bare enkeltstående noder som SSK-er.
 
-## 4.7 Korteste vei – problem og valg av algoritme
+## 4.7 Korteste vei - problem og valg av algoritme
 
 **Korteste vei:** En sti fra start til mål med minst mulig sum av kantvekter.
 
@@ -605,7 +605,7 @@ En **negativ sykel** er en sykel der summen av kantvektene er negativ. Hvis en s
 Velg algoritme etter grafens egenskaper:
 - Uvektet graf: BFS.
 - Vektet graf med bare ikke-negative vekter: Dijkstra.
-- Negative kantvekter kan forekomme: Bellman–Ford.
+- Negative kantvekter kan forekomme: Bellman-Ford.
 - Navigasjon mot ett bestemt mål: A* eller ALT kan redusere hvor mange noder som undersøkes.
 
 ## 4.8 Dijkstras algoritme
@@ -629,9 +629,9 @@ Med binær heap og naboliste: typisk `O((V+E) log V)`.
 
 **Hvorfor ikke negative vekter?** Dijkstra bygger på at når noden med lavest foreløpig avstand tas ut, kan den regnes som ferdig. En negativ kant kan senere gi en billigere vei til en node som allerede er ferdig.
 
-## 4.9 Bellman–Ford
+## 4.9 Bellman-Ford
 
-Bellman–Ford finner korteste avstander fra én startnode og tillater negative kantvekter, så lenge det ikke finnes en relevant negativ sykel som gjør korteste avstand ubegrenset liten.
+Bellman-Ford finner korteste avstander fra én startnode og tillater negative kantvekter, så lenge det ikke finnes en relevant negativ sykel som gjør korteste avstand ubegrenset liten.
 
 **Fremgangsmåte:**
 1. Sett startavstand til 0 og andre avstander til uendelig.
@@ -742,16 +742,16 @@ Krav:
 
 **Flaskehals:** Minste restkapasitet langs en valgt vei. Det er den maksimale økningen vi kan sende langs hele veien.
 
-## 4.16 Ford–Fulkerson og Edmonds–Karp
+## 4.16 Ford-Fulkerson og Edmonds-Karp
 
-**Ford–Fulkerson:**
+**Ford-Fulkerson:**
 1. Finn en flytøkende vei fra kilde til sluk i residualgrafen.
 2. Finn flaskehalsen på veien.
 3. Øk flyten med flaskehalsen på framoverkanter.
 4. Reduser tidligere flyt på bakoverkanter.
 5. Gjenta til ingen flytøkende vei finnes.
 
-**Edmonds–Karp** er Ford–Fulkerson der BFS brukes for å finne en flytøkende vei med færrest kanter. Kjøretiden er `O(VE²)`.
+**Edmonds-Karp** er Ford-Fulkerson der BFS brukes for å finne en flytøkende vei med færrest kanter. Kjøretiden er `O(VE²)`.
 
 **Kontroll:** Total flyt ut av kilden skal være lik total flyt inn i sluket.
 
@@ -759,7 +759,7 @@ Krav:
 
 ---
 
-# DEL 5 – ALGORITMEDESIGN
+# DEL 5 - ALGORITMEDESIGN
 
 ## 5.1 Del og hersk
 
@@ -838,7 +838,7 @@ Det er en tapsfri metode når intervallberegning og avrunding håndteres korrekt
 
 ---
 
-# DEL 6 – TEKSTSØK OG DATAKOMPRESJON
+# DEL 6 - TEKSTSØK OG DATAKOMPRESJON
 
 ## 6.1 Tekstsøk
 
@@ -854,9 +854,9 @@ La `n` være tekstlengden og `m` mønsterlengden.
 
 Verste kjøretid: `O(nm)`.
 
-## 6.2 Boyer–Moore
+## 6.2 Boyer-Moore
 
-Boyer–Moore sammenligner mønsteret fra høyre mot venstre. Når et tegn ikke stemmer, bruker algoritmen informasjon om mismatchen til å hoppe flere posisjoner framover.
+Boyer-Moore sammenligner mønsteret fra høyre mot venstre. Når et tegn ikke stemmer, bruker algoritmen informasjon om mismatchen til å hoppe flere posisjoner framover.
 
 Den **dårlige-tegn-regelen** bruker hvor tegnet fra teksten sist forekommer i mønsteret, for å bestemme et trygt hopp.
 
@@ -879,7 +879,7 @@ Eksempel: `AAAAABBCC` kan representeres som `5A2B2C` i en enkel skjematisk varia
 
 Passer best når dataene inneholder lange repetisjoner. Hvis tegnene varierer hele tiden, kan resultatet bli større enn originalen.
 
-## 6.5 Lempel–Ziv 77 (LZ77)
+## 6.5 Lempel-Ziv 77 (LZ77)
 
 LZ77 leter etter tekst som allerede forekommer i et nylig område av teksten.
 
@@ -914,7 +914,7 @@ Deflate kombinerer:
 
 Det utnytter først gjentakelser ved å erstatte tekst med referanser, og koder deretter symbolene mer effektivt. Deflate brukes blant annet i ZIP og gzip. (PNG bruker også Deflate-komprimering.)
 
-## 6.8 Burrows–Wheeler-transformasjonen (BWT)
+## 6.8 Burrows-Wheeler-transformasjonen (BWT)
 
 BWT er en reversibel transformasjon som omorganiserer teksten slik at like tegn ofte samles. Den komprimerer ikke data alene, men gjør teksten mer egnet for etterfølgende kompresjon.
 
@@ -931,7 +931,7 @@ Etter BWT kan data få lange grupper av like tegn. Da kan RLE eller Huffman gjø
 
 ---
 
-# DEL 7 – BEREGNBARHET OG KOMPLEKSITETSKLASSER
+# DEL 7 - BEREGNBARHET OG KOMPLEKSITETSKLASSER
 
 ## 7.1 Polynomisk tid
 
@@ -1014,7 +1014,7 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 
 ---
 
-# DEL 8 – SAMMENLIGNINGER DU MÅ KUNNE
+# DEL 8 - SAMMENLIGNINGER DU MÅ KUNNE
 
 ## Sortering
 
@@ -1034,11 +1034,11 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 |---|---|---|---|
 | BFS | Uvektet | Nivå for nivå | `O(V+E)` |
 | Dijkstra | Ikke-negative | Velg minste foreløpige avstand | `O((V+E) log V)` med heap |
-| Bellman–Ford | Negative tillatt | Relakser alle kanter `V−1` ganger | `O(VE)` |
+| Bellman-Ford | Negative tillatt | Relakser alle kanter `V−1` ganger | `O(VE)` |
 | A* | Vanligvis ikke-negative | Dijkstra + estimat til mål | Avhenger av heuristikk |
 | ALT | Veigraf med relevante avstander | A* + forhåndsberegnede landemerker | Avhenger av søk; mer preprosessering |
 
-## Datastrukturer – valg
+## Datastrukturer - valg
 
 - Trenger raskt indeksoppslag: tabell.
 - Trenger hyppig innsetting/fjerning ved kjent posisjon: lenket liste.
@@ -1051,7 +1051,7 @@ Teoremet gjelder ikke enhver syntaktisk egenskap. Det handler om ikke-trivielle 
 
 ---
 
-# DEL 9 – EKSAMENSMETODE
+# DEL 9 - EKSAMENSMETODE
 
 ## Kjøretidsanalyse
 For hvert program:
@@ -1074,7 +1074,7 @@ Når du får en struktur:
 
 ## Graf
 1. Skriv opp noder og rettede/urettede kanter.
-2. Følg pilretningen – ikke anta at en rettet kant kan brukes baklengs.
+2. Følg pilretningen - ikke anta at en rettet kant kan brukes baklengs.
 3. Skill mellom kantvekt, kapasitet og antall kanter.
 4. Vis alle mellomsteg i BFS, Dijkstra, flyt og MST.
 5. Ved umulig oppgave: forklar den konkrete grunnen (sykel, ikke-sammenhengende graf, negativ sykel osv.).
@@ -1092,7 +1092,7 @@ Skriv fremgangsmåten og mellomregningen. Ikke bare skriv sluttresultatet. Men h
 
 ---
 
-# DEL 10 – PRIORITERING MOT EKSAMEN
+# DEL 10 - PRIORITERING MOT EKSAMEN
 
 Emneinnholdet og de to siste eksamenssettene peker mot at du må kunne både regneoppgaver og forklaringsoppgaver. Øv særlig på:
 
@@ -1101,12 +1101,12 @@ Emneinnholdet og de to siste eksamenssettene peker mot at du må kunne både reg
 3. **Grafer:** BFS/DFS, topologisk sortering, SSK, korteste vei, MST og maksimal flyt.
 4. **Sortering:** Quicksort/dual-pivot, heapsort, flettesortering og sammenligning av egenskaper.
 5. **Teori:** BWT, kompresjon, DP/grådig, P/NP/NP-komplett og halting-problemet.
-6. **Navigasjon:** A* og ALT – særlig hva heuristikken gjør og hvorfor den ikke må overvurdere.
+6. **Navigasjon:** A* og ALT - særlig hva heuristikken gjør og hvorfor den ikke må overvurdere.
 
 **A-nivå betyr:** Du kan ikke bare gjengi at Dijkstra er `O((V+E)log V)`. Du kan forklare hvorfor prioritetskøen brukes, utføre relakseringene, vise hvorfor negative vekter bryter forutsetningen, og kontrollere svaret.
 
 
-## 6.9 BWT – gjennomregnet eksempel fra eksamenssettet
+## 6.9 BWT - gjennomregnet eksempel fra eksamenssettet
 
 Transformer ordet `ratata`. Legg først til et unikt sluttsymbol `*`:
 
@@ -1141,7 +1141,7 @@ Siste kolonne blir **`rtt*aaa`**. Dette er BWT-resultatet. Hvis sluttsymbolet so
 For å reversere transformasjonen må man også vite hvilken rad som var den opprinnelige teksten. BWT er reversibel når denne informasjonen og sluttsymbolet er bevart.
 
 
-## 2.11 B-tre – tillegg fra hjelpearket
+## 2.11 B-tre - tillegg fra hjelpearket
 
 Et **B-tre** er et balansert søketre der én node kan inneholde flere sorterte nøkler og ha flere barn. Det er laget for lagring der data leses i blokker, for eksempel databaser og filsystemer.
 
